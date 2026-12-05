@@ -17,13 +17,167 @@ navLinks.forEach(link => {
 }
 );
 
-let skills_arr = ["FrontEnd Developer!", "Python Developer!", "Software Developer!"]
+let skills_arr = ["Full Stack Developer!", "Python & FastAPI Developer!", "Frontend Developer!", "Software Developer!"]
 let typing = document.querySelector(".typing");
 let index = 0;
 setInterval(() => {
     typing.innerHTML = `<b>${skills_arr[index]}</b>`
     index = (index + 1) % skills_arr.length
 }, 3000);
+
+// Smooth, lag-free scroll for Back-to-Top and anchor navigation
+(function initSmoothScroll() {
+    const scrollLinks = document.querySelectorAll('.scroll_top_btn, .navigation a[href^="#"], .btn[href^="#"]');
+    if (!scrollLinks.length) return;
+
+    let animFrameId = null;
+
+    function getActiveScrollTop() {
+        return Math.max(
+            window.scrollY || 0,
+            document.documentElement.scrollTop || 0,
+            document.body.scrollTop || 0
+        );
+    }
+
+    function applyScrollTop(y) {
+        window.scrollTo(0, y);
+        if (document.documentElement.scrollTop !== y) document.documentElement.scrollTop = y;
+        if (document.body.scrollTop !== y) document.body.scrollTop = y;
+    }
+
+    function smoothScrollTo(targetY, duration = 750) {
+        if (animFrameId) cancelAnimationFrame(animFrameId);
+        const startY = getActiveScrollTop();
+        const distance = targetY - startY;
+        if (Math.abs(distance) < 2) {
+            applyScrollTop(targetY);
+            return;
+        }
+        const startTime = performance.now();
+
+        function step(now) {
+            const elapsed = now - startTime;
+            const t = Math.min(elapsed / duration, 1);
+            const eased = t < 0.5
+                ? 4 * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            applyScrollTop(startY + distance * eased);
+            if (t < 1) {
+                animFrameId = requestAnimationFrame(step);
+            } else {
+                animFrameId = null;
+            }
+        }
+        animFrameId = requestAnimationFrame(step);
+    }
+
+    const cancelOnUserScroll = () => {
+        if (animFrameId) {
+            cancelAnimationFrame(animFrameId);
+            animFrameId = null;
+        }
+    };
+    window.addEventListener('wheel', cancelOnUserScroll, { passive: true });
+    window.addEventListener('touchstart', cancelOnUserScroll, { passive: true });
+
+    scrollLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+            e.preventDefault();
+            if (href === '#home' || href === '#') {
+                smoothScrollTo(0, 750);
+                return;
+            }
+            const target = document.querySelector(href);
+            if (target) {
+                const top = target.getBoundingClientRect().top + getActiveScrollTop();
+                smoothScrollTo(Math.max(0, top - 20), 700);
+            }
+        });
+    });
+})();
+
+// =============================
+// Staggered Education Timeline & Section Scroll-Reveal
+// =============================
+(function initScrollReveals() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const eduItems = Array.from(document.querySelectorAll('.edu_item'));
+
+    const revealGroups = [
+        { selector: '.about h1', cls: 'scroll-reveal', delay: 0 },
+        { selector: '.about .profile', cls: 'scroll-reveal-left', delay: 100 },
+        { selector: '.about .about_me_info', cls: 'scroll-reveal-right', delay: 200 },
+        { selector: '.mysection .heading', cls: 'scroll-reveal', delay: 0 },
+        { selector: '.education_half .journey_sub_heading', cls: 'scroll-reveal-left', delay: 80 },
+        { selector: '.certificates_half .journey_sub_heading', cls: 'scroll-reveal-right', delay: 80 },
+        { selector: '.cert_boxes', cls: 'scroll-reveal', delay: 160 },
+        { selector: '.cert_viewer_col', cls: 'scroll-reveal-right', delay: 240 },
+        { selector: '.skills_main_heading', cls: 'scroll-reveal', delay: 0 },
+        { selector: '.tech_skills .skills_header_row', cls: 'scroll-reveal', delay: 80 },
+        { selector: '.water_orb_stage', cls: 'scroll-reveal', delay: 160 },
+        { selector: '.prof_heading', cls: 'scroll-reveal', delay: 80 },
+        { selector: '.Latest_projects h1', cls: 'scroll-reveal', delay: 0 },
+        { selector: '.galaxy_stage', cls: 'scroll-reveal', delay: 140 },
+        { selector: '.contact_info_col', cls: 'scroll-reveal-left', delay: 80 },
+        { selector: '.contact_glass_card', cls: 'scroll-reveal-right', delay: 180 }
+    ];
+
+    const revealElements = [];
+    revealGroups.forEach(({ selector, cls, delay }) => {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        el.classList.add(cls);
+        el.dataset.revealDelay = String(delay);
+        revealElements.push(el);
+    });
+
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        eduItems.forEach((el) => el.classList.add('is-revealed'));
+        revealElements.forEach((el) => el.classList.add('is-revealed'));
+        return;
+    }
+
+    // Sequential reveal for Education Timeline items one by one
+    const eduTimeline = document.querySelector('.edu_timeline');
+    if (eduTimeline && eduItems.length) {
+        const eduObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        eduItems.forEach((item, idx) => {
+                            setTimeout(() => {
+                                item.classList.add('is-revealed');
+                            }, idx * 220);
+                        });
+                        eduObserver.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.15 }
+        );
+        eduObserver.observe(eduTimeline);
+    }
+
+    // Section-by-section scroll reveal
+    const sectionObserver = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const delay = parseInt(entry.target.dataset.revealDelay || '0', 10);
+                    setTimeout(() => {
+                        entry.target.classList.add('is-revealed');
+                    }, delay);
+                    sectionObserver.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.12 }
+    );
+    revealElements.forEach((el) => sectionObserver.observe(el));
+})();
 
 // =============================
 // Certificates Inline Viewer
@@ -390,5 +544,29 @@ function closePopup() {
     });
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && modal.classList.contains('open')) closeProjectModal();
+    });
+})();
+
+// =============================
+// 3D Parallax Tilt for Orbital Profile Frame
+// =============================
+(function initProfileOrbitalTilt() {
+    const frames = document.querySelectorAll('.orbital_profile_frame');
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!frames.length || prefersReducedMotion) return;
+
+    frames.forEach((frame) => {
+        frame.addEventListener('mousemove', (e) => {
+            const rect = frame.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            const rotateY = x * 14;
+            const rotateX = -y * 14;
+            frame.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px)`;
+        });
+
+        frame.addEventListener('mouseleave', () => {
+            frame.style.transform = '';
+        });
     });
 })();
