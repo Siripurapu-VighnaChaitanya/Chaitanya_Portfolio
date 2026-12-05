@@ -610,3 +610,105 @@ function closePopup() {
         });
     });
 })();
+
+// =============================
+// Custom SVG AI Circuit & Chip Background
+// (Active ONLY on #home, #about, and #contact_section)
+// =============================
+(function initAiCircuitSvgBackgrounds() {
+    const template = document.getElementById('aiCircuitTemplate');
+    const wraps = document.querySelectorAll('.ai_circuit_wrap');
+    if (!template || !wraps.length) return;
+
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    const durations = [2.9, 3.6, 4.4, 3.2, 5.1, 4.0, 5.7];
+
+    wraps.forEach((wrap) => {
+        const id = wrap.dataset.circuitId || Math.random().toString(36).slice(2, 7);
+        const clone = template.content.cloneNode(true);
+        const svg = clone.querySelector('.ai_circuit_svg');
+        if (!svg) return;
+
+        // Wire unique IDs per SVG instance so masks/gradients work independently
+        const spotGrad = svg.querySelector('.pcb_spot_grad');
+        const spotMask = svg.querySelector('.pcb_spot_mask');
+        const maskRect = spotMask ? spotMask.querySelector('rect') : null;
+        const chipStroke = svg.querySelector('.pcb_chip_stroke');
+        const glowFilter = svg.querySelector('.pcb_glow_filter');
+        const baseLayer = svg.querySelector('.pcb_base_layer');
+        const pulseLayer = svg.querySelector('.pcb_pulse_layer');
+        const mouseLayer = svg.querySelector('.pcb_mouse_layer');
+        const chipOuter = svg.querySelector('.pcb_chip_outer');
+
+        const spotGradId = `pcbSpotGrad-${id}`;
+        const spotMaskId = `pcbSpotMask-${id}`;
+        const chipStrokeId = `pcbChipStroke-${id}`;
+        const glowFilterId = `pcbGlow-${id}`;
+
+        if (spotGrad) spotGrad.id = spotGradId;
+        if (spotMask) spotMask.id = spotMaskId;
+        if (maskRect) maskRect.setAttribute('fill', `url(#${spotGradId})`);
+        if (chipStroke) chipStroke.id = chipStrokeId;
+        if (glowFilter) glowFilter.id = glowFilterId;
+        if (chipOuter) chipOuter.setAttribute('stroke', `url(#${chipStrokeId})`);
+
+        // Generate electrical pulse paths + mouse illumination clone layer
+        if (baseLayer && pulseLayer) {
+            const basePaths = baseLayer.querySelectorAll('.pcb_path');
+            basePaths.forEach((p, idx) => {
+                const pulse = document.createElementNS(SVG_NS, 'path');
+                pulse.setAttribute('d', p.getAttribute('d') || '');
+                pulse.setAttribute('pathLength', '100');
+                pulse.setAttribute('class', 'pcb_pulse');
+                const dur = durations[idx % durations.length] + ((idx % 3) * 0.35);
+                const delay = -((idx * 0.73) % dur);
+                pulse.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+                pulse.style.setProperty('--delay', `${delay.toFixed(2)}s`);
+                pulseLayer.appendChild(pulse);
+            });
+        }
+
+        if (baseLayer && mouseLayer) {
+            Array.from(baseLayer.children).forEach((child) => {
+                mouseLayer.appendChild(child.cloneNode(true));
+            });
+            mouseLayer.setAttribute('mask', `url(#${spotMaskId})`);
+        }
+
+        wrap.appendChild(clone);
+
+        // Subtle mouse-responsive circuit illumination on the parent section
+        const section = wrap.parentElement;
+        if (!section || !spotGrad) return;
+
+        let rafPending = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        function updateSpotlight() {
+            rafPending = false;
+            const ctm = svg.getScreenCTM();
+            if (!ctm) return;
+            const pt = svg.createSVGPoint();
+            pt.x = lastX;
+            pt.y = lastY;
+            const svgPt = pt.matrixTransform(ctm.inverse());
+            spotGrad.setAttribute('cx', svgPt.x.toFixed(1));
+            spotGrad.setAttribute('cy', svgPt.y.toFixed(1));
+        }
+
+        section.addEventListener('mousemove', (e) => {
+            lastX = e.clientX;
+            lastY = e.clientY;
+            wrap.classList.add('is-hovering');
+            if (!rafPending) {
+                rafPending = true;
+                requestAnimationFrame(updateSpotlight);
+            }
+        }, { passive: true });
+
+        section.addEventListener('mouseleave', () => {
+            wrap.classList.remove('is-hovering');
+        });
+    });
+})();
