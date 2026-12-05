@@ -96,7 +96,6 @@ function closePopup() {
 (function initSkillsAnimations() {
     const skillCards = document.querySelectorAll('.skill_card');
     const profCards = document.querySelectorAll('.prof_card');
-    const radarCard = document.querySelector('.radar_card');
     const filterButtons = document.querySelectorAll('.filter_btn');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -136,7 +135,6 @@ function closePopup() {
     }
 
     const observerTargets = [...skillCards, ...profCards];
-    if (radarCard) observerTargets.push(radarCard);
 
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(

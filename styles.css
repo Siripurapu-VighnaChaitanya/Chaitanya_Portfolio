@@ -424,7 +424,7 @@ span {
 /* Technical Skill Glass Cards */
 .tech_skills_grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
     gap: 16px;
 }
 
@@ -762,102 +762,17 @@ span {
     }
 }
 
-/* Competency Radar Card */
-.radar_card {
-    padding: 20px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(0, 229, 255, 0.16);
-    text-align: center;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.radar_card:hover {
-    border-color: rgba(0, 229, 255, 0.55);
-    box-shadow: 0 0 24px rgba(0, 229, 255, 0.2);
-}
-
-.radar_title {
-    font-size: 1.25rem;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.radar_svg {
-    width: 100%;
-    max-width: 300px;
-    height: auto;
-    overflow: visible;
-}
-
-.radar_grid {
-    fill: none;
-    stroke: rgba(0, 229, 255, 0.16);
-    stroke-width: 1;
-}
-
-.radar_axis {
-    stroke: rgba(0, 229, 255, 0.2);
-    stroke-width: 1;
-    stroke-dasharray: 4 4;
-}
-
-.radar_shape {
-    fill: rgba(0, 229, 255, 0.22);
-    stroke: aqua;
-    stroke-width: 2;
-    filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.65));
-    transform-origin: 130px 110px;
-    transform: scale(0);
-    transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.radar_card.in-view .radar_shape {
-    transform: scale(1);
-}
-
-.radar_dot {
-    fill: #ffffff;
-    stroke: aqua;
-    stroke-width: 2;
-    opacity: 0;
-    transition: opacity 0.6s ease 0.8s;
-    animation: radarDotPulse 2s infinite ease-in-out;
-}
-
-.radar_card.in-view .radar_dot {
-    opacity: 1;
-}
-
-.radar_label {
-    fill: #cdeeff;
-    font-size: 11px;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-}
-
-@keyframes radarDotPulse {
-    0%, 100% {
-        r: 4;
-    }
-    50% {
-        r: 5.5;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .skill_card,
     .prof_card,
     .hud_fill,
-    .ring_progress,
-    .radar_shape {
+    .ring_progress {
         transition: none !important;
         animation: none !important;
     }
     .ring_orbit,
     .hud_fill::after,
-    .hud_tip,
-    .radar_dot {
+    .hud_tip {
         animation: none !important;
     }
 }
@@ -1233,6 +1148,10 @@ textarea {
     .skills_header_row {
         flex-direction: column;
         align-items: flex-start;
+    }
+
+    .tech_skills_grid {
+        grid-template-columns: 1fr;
     }
 
     .projects_containner {
