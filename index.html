@@ -90,70 +90,117 @@
         </div>
     </section>
     <section class="mysection" id="skills_area">
-        <h1 class="heading">My <span>Section</span></h1>
+        <h1 class="heading">My <span>Journey</span></h1>
 
-        <div class="subsection">
+        <div class="journey_split">
+            <!-- Left Half: Vertical Glowing Cyan Education Timeline -->
+            <div class="education_half">
+                <h2 class="journey_sub_heading"><i class="fa-solid fa-graduation-cap"></i> Education <span>Timeline</span></h2>
+                <div class="edu_timeline">
+                    <div class="edu_item edu_left">
+                        <span class="edu_node" aria-hidden="true"></span>
+                        <span class="edu_year">2021</span>
+                        <div class="edu_card">
+                            <h3>10th Class (SSC)</h3>
+                            <p class="edu_inst">Sri Chaitanya School, Lakshmipuram, Guntur</p>
+                            <p class="edu_meta">Board of Secondary Education, AP · First Division</p>
+                            <span class="edu_score">594 / 600 (99.0%)</span>
+                        </div>
+                    </div>
 
-            <div class="card">
-                <i class="fa-solid fa-code card_icon"></i>
-                <h1 class="card_heading">Frontend Development</h1>
-                <p>
-                    I build responsive and interactive user interfaces using HTML, CSS,
-                    JavaScript, and React. I focus on clean layouts and smooth user interactions.
-                </p>
-                <a href="#" class="btn">Learn More</a>
+                    <div class="edu_item edu_right">
+                        <span class="edu_node" aria-hidden="true"></span>
+                        <span class="edu_year">2021 – 2023</span>
+                        <div class="edu_card">
+                            <h3>Intermediate (12th · MPC)</h3>
+                            <p class="edu_inst">Sri Chaitanya Junior College, Lakshmipuram, Guntur</p>
+                            <p class="edu_meta">Board of Intermediate Education, AP · Grade A</p>
+                            <span class="edu_score">926 / 1000 (92.6%)</span>
+                        </div>
+                    </div>
+
+                    <div class="edu_item edu_left">
+                        <span class="edu_node" aria-hidden="true"></span>
+                        <span class="edu_year">2023 – 2027</span>
+                        <div class="edu_card">
+                            <h3>B.Tech — CSE (AI &amp; ML)</h3>
+                            <p class="edu_inst">Narasaraopeta Engineering College (Autonomous)</p>
+                            <p class="edu_meta">H.T. No: 23471A42AB · Through Semester 6</p>
+                            <span class="edu_score">CGPA: 8.25</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="card">
-                <i class="fa-solid fa-server card_icon"></i>
-                <h1 class="card_heading">Backend Development</h1>
-                <p>
-                    I develop secure backend applications using Python and FastAPI,
-                    handling APIs, authentication, and server-side logic.
-                </p>
-                <a href="#" class="btn">Learn More</a>
-            </div>
+            <!-- Right Half: Certificates Boxes + Inline Viewer -->
+            <div class="certificates_half">
+                <h2 class="journey_sub_heading"><i class="fa-solid fa-award"></i> My <span>Certificates</span></h2>
+                <div class="cert_layout">
+                    <div class="cert_boxes" role="tablist" aria-label="Select certificate to preview">
+                        <button type="button" class="cert_box active"
+                            data-title="ICRAES-2K25 Paper Presentation"
+                            data-issuer="Bharati Vidyapeeth's College of Engineering, Pune · Apr 2025"
+                            data-desc="Presented paper: A Comprehensive Study of Deep Learning Techniques in Autonomous Obstacle Detection Systems."
+                            data-img="Images/LatestProjects/projects_cards/web_navigator.png">
+                            <i class="fa-solid fa-file-lines"></i>
+                            <div class="cert_box_text">
+                                <span class="cert_box_title">ICRAES-2K25</span>
+                                <span class="cert_box_sub">Paper Presentation · 2025</span>
+                            </div>
+                        </button>
 
-            <div class="card">
-                <i class="fa-solid fa-database card_icon"></i>
-                <h1 class="card_heading">Database Management</h1>
-                <p>
-                    I design and manage MySQL databases, write optimized queries,
-                    and ensure data security and performance.
-                </p>
-                <a href="#" class="btn">Learn More</a>
-            </div>
+                        <button type="button" class="cert_box"
+                            data-title="ICSSIT 2026 — IEEE Conference"
+                            data-issuer="SR University, Warangal · Jul 2026"
+                            data-desc="Co-authored IEEE paper: A Secure Multilingual Intelligent Voice Assistant Using Speaker Recognition and Hybrid Offline-Online AI."
+                            data-img="Images/LatestProjects/projects_cards/facial_emotion.png">
+                            <i class="fa-solid fa-certificate"></i>
+                            <div class="cert_box_text">
+                                <span class="cert_box_title">ICSSIT 2026 (IEEE)</span>
+                                <span class="cert_box_sub">Conference Paper · 2026</span>
+                            </div>
+                        </button>
 
-            <div class="card">
-                <i class="fa-solid fa-lightbulb card_icon"></i>
-                <h1 class="card_heading">Problem Solving</h1>
-                <p>
-                    I enjoy solving logical and programming problems, debugging issues,
-                    and creating efficient solutions.
-                </p>
-                <a href="#" class="btn">Learn More</a>
-            </div>
+                        <button type="button" class="cert_box"
+                            data-title="Full Stack Python &amp; FastAPI"
+                            data-issuer="Sample Certificate · Upload yours anytime"
+                            data-desc="Placeholder preview — replace the image path in index.html once your certificate photo is uploaded."
+                            data-img="Images/LatestProjects/projects_cards/blog_web_app.png">
+                            <i class="fa-solid fa-code"></i>
+                            <div class="cert_box_text">
+                                <span class="cert_box_title">Python &amp; FastAPI</span>
+                                <span class="cert_box_sub">Sample Slot · B.Tech</span>
+                            </div>
+                        </button>
 
-            <div class="card">
-                <i class="fa-solid fa-laptop-code card_icon"></i>
-                <h1 class="card_heading">Web Application Development</h1>
-                <p>
-                    I build complete web applications with frontend, backend,
-                    and database integration.
-                </p>
-                <a href="#" class="btn">Learn More</a>
-            </div>
+                        <button type="button" class="cert_box"
+                            data-title="Cloud &amp; Database Foundations"
+                            data-issuer="Sample Certificate · Upload yours anytime"
+                            data-desc="Placeholder preview — replace the image path in index.html once your certificate photo is uploaded."
+                            data-img="Images/LatestProjects/projects_cards/portfolio.png">
+                            <i class="fa-solid fa-cloud"></i>
+                            <div class="cert_box_text">
+                                <span class="cert_box_title">Cloud &amp; Databases</span>
+                                <span class="cert_box_sub">Sample Slot · B.Tech</span>
+                            </div>
+                        </button>
+                    </div>
 
-            <div class="card">
-                <i class="fa-solid fa-graduation-cap card_icon"></i>
-                <h1 class="card_heading">Continuous Learning</h1>
-                <p>
-                    I continuously learn new technologies and best practices
-                    to improve my skills and stay updated.
-                </p>
-                <a href="#" class="btn">Learn More</a>
+                    <div class="cert_viewer_col" aria-live="polite">
+                        <div class="cert_viewer_frame">
+                            <img id="certPreviewImg"
+                                src="Images/LatestProjects/projects_cards/web_navigator.png"
+                                alt="ICRAES-2K25 Paper Presentation">
+                            <span class="cert_badge">Preview</span>
+                        </div>
+                        <div class="cert_viewer_meta">
+                            <h3 id="certPreviewTitle">ICRAES-2K25 Paper Presentation</h3>
+                            <p id="certPreviewIssuer" class="cert_issuer">Bharati Vidyapeeth's College of Engineering, Pune · Apr 2025</p>
+                            <p id="certPreviewDesc" class="cert_desc">Presented paper: A Comprehensive Study of Deep Learning Techniques in Autonomous Obstacle Detection Systems.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-
         </div>
     </section>
     <section class="skills_area" id="my_skills">
@@ -161,7 +208,7 @@
         <div class="skills_wrapper">
             <div class="tech_skills">
                 <div class="skills_header_row">
-                    <h2>Technical <span>Skills</span></h2>
+                    <h2><span class="code_tag">&lt;/&gt;</span> Technical <span>Skills</span></h2>
                     <div class="skill_filters" role="tablist" aria-label="Filter technical skills">
                         <button type="button" class="filter_btn active" data-filter="all">All</button>
                         <button type="button" class="filter_btn" data-filter="frontend">Frontend</button>
@@ -170,249 +217,112 @@
                     </div>
                 </div>
 
-                <div class="tech_skills_grid">
-                    <!-- Frontend -->
-                    <div class="skill_card" data-category="frontend" data-percent="90">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-brands fa-html5" style="color: #E34C26;"></i>
-                                <span class="skill_name">HTML</span>
-                            </div>
-                            <span class="skill_percent" data-target="90">0%</span>
+                <!-- 3D Glowing Water-Filled Glass Sphere -->
+                <div class="water_orb_stage">
+                    <div class="water_orb" id="waterOrb">
+                        <div class="orb_glass_highlight" aria-hidden="true"></div>
+                        <div class="orb_water" aria-hidden="true">
+                            <div class="water_wave water_wave_back"></div>
+                            <div class="water_wave water_wave_front"></div>
+                            <span class="micro_bubble mb1"></span>
+                            <span class="micro_bubble mb2"></span>
+                            <span class="micro_bubble mb3"></span>
+                            <span class="micro_bubble mb4"></span>
+                            <span class="micro_bubble mb5"></span>
+                            <span class="micro_bubble mb6"></span>
+                            <span class="micro_bubble mb7"></span>
+                            <span class="micro_bubble mb8"></span>
                         </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 90%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
 
-                    <div class="skill_card" data-category="frontend" data-percent="75">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-brands fa-css3" style="color: #264de4;"></i>
-                                <span class="skill_name">CSS</span>
-                            </div>
-                            <span class="skill_percent" data-target="75">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 75%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="frontend" data-percent="70">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-brands fa-js" style="color: #F0DB4F;"></i>
-                                <span class="skill_name">JavaScript</span>
-                            </div>
-                            <span class="skill_percent" data-target="70">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 70%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="frontend" data-percent="73">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-brands fa-react" style="color: #61DBFB;"></i>
-                                <span class="skill_name">React.js</span>
-                            </div>
-                            <span class="skill_percent" data-target="73">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 73%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <!-- Backend & Databases -->
-                    <div class="skill_card" data-category="backend" data-percent="85">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
+                        <div class="orb_bubbles_layer">
+                            <!-- Row 1 (Upper Water) -->
+                            <div class="skill_bubble" data-category="backend" data-percent="85" data-full="Python · 85%"
+                                style="--bx: 23%; --by: 34%; --dur: 4.4s; --delay: -0.4s;">
                                 <i class="fa-brands fa-python" style="color: #4B8BBE;"></i>
-                                <span class="skill_name">Python</span>
+                                <span>Python</span>
                             </div>
-                            <span class="skill_percent" data-target="85">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 85%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="backend" data-percent="75">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-solid fa-bolt" style="color: #009688;"></i>
-                                <span class="skill_name">FastAPI</span>
-                            </div>
-                            <span class="skill_percent" data-target="75">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 75%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="backend" data-percent="75">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
+                            <div class="skill_bubble" data-category="backend" data-percent="75" data-full="Java · 75%"
+                                style="--bx: 41%; --by: 30%; --dur: 5.1s; --delay: -1.6s;">
                                 <i class="fa-brands fa-java" style="color: #f89820;"></i>
-                                <span class="skill_name">Java</span>
+                                <span>Java</span>
                             </div>
-                            <span class="skill_percent" data-target="75">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 75%;">
-                                <span class="hud_tip"></span>
+                            <div class="skill_bubble" data-category="frontend" data-percent="90" data-full="HTML · 90%"
+                                style="--bx: 59%; --by: 30%; --dur: 4.7s; --delay: -2.3s;">
+                                <i class="fa-brands fa-html5" style="color: #E34C26;"></i>
+                                <span>HTML</span>
                             </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
+                            <div class="skill_bubble" data-category="backend" data-percent="75" data-full="FastAPI · 75%"
+                                style="--bx: 77%; --by: 35%; --dur: 5.3s; --delay: -0.9s;">
+                                <i class="fa-solid fa-bolt" style="color: #00e5a3;"></i>
+                                <span>FastAPI</span>
+                            </div>
 
-                    <div class="skill_card" data-category="backend" data-percent="80">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-solid fa-database" style="color: #00758F;"></i>
-                                <span class="skill_name">MySQL</span>
+                            <!-- Row 2 (Mid-Upper) -->
+                            <div class="skill_bubble" data-category="frontend" data-percent="75" data-full="CSS · 75%"
+                                style="--bx: 17%; --by: 51%; --dur: 4.9s; --delay: -1.2s;">
+                                <i class="fa-brands fa-css3-alt" style="color: #388bff;"></i>
+                                <span>CSS</span>
                             </div>
-                            <span class="skill_percent" data-target="80">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 80%;">
-                                <span class="hud_tip"></span>
+                            <div class="skill_bubble" data-category="frontend" data-percent="70" data-full="JavaScript · 70%"
+                                style="--bx: 34%; --by: 48%; --dur: 4.3s; --delay: -2.8s;">
+                                <i class="fa-brands fa-js" style="color: #F0DB4F;"></i>
+                                <span>JavaScript</span>
                             </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
+                            <div class="skill_bubble" data-category="frontend" data-percent="73" data-full="React.js · 73%"
+                                style="--bx: 51%; --by: 47%; --dur: 5.0s; --delay: -0.6s;">
+                                <i class="fa-brands fa-react" style="color: #61DBFB;"></i>
+                                <span>React</span>
+                            </div>
+                            <div class="skill_bubble" data-category="backend" data-percent="80" data-full="MySQL · 80%"
+                                style="--bx: 68%; --by: 49%; --dur: 4.6s; --delay: -3.1s;">
+                                <i class="fa-solid fa-database" style="color: #38bdf8;"></i>
+                                <span>MySQL</span>
+                            </div>
+                            <div class="skill_bubble" data-category="backend" data-percent="75" data-full="MongoDB · 75%"
+                                style="--bx: 84%; --by: 52%; --dur: 5.2s; --delay: -1.9s;">
+                                <i class="fa-solid fa-leaf" style="color: #4ade80;"></i>
+                                <span>MongoDB</span>
+                            </div>
 
-                    <div class="skill_card" data-category="backend" data-percent="75">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-solid fa-leaf" style="color: #47A248;"></i>
-                                <span class="skill_name">MongoDB</span>
-                            </div>
-                            <span class="skill_percent" data-target="75">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 75%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <!-- Tools & Cloud -->
-                    <div class="skill_card" data-category="tools" data-percent="85">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
+                            <!-- Row 3 (Mid-Lower) -->
+                            <div class="skill_bubble" data-category="tools" data-percent="85" data-full="Git · 85%"
+                                style="--bx: 24%; --by: 68%; --dur: 4.5s; --delay: -2.1s;">
                                 <i class="fa-brands fa-git-alt" style="color: #F1502F;"></i>
-                                <span class="skill_name">Git</span>
+                                <span>Git</span>
                             </div>
-                            <span class="skill_percent" data-target="85">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 85%;">
-                                <span class="hud_tip"></span>
+                            <div class="skill_bubble" data-category="tools" data-percent="90" data-full="GitHub · 90%"
+                                style="--bx: 41%; --by: 65%; --dur: 5.4s; --delay: -0.3s;">
+                                <i class="fa-brands fa-github" style="color: #e2f1ff;"></i>
+                                <span>GitHub</span>
                             </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="tools" data-percent="90">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-brands fa-github" style="color: #6cc644;"></i>
-                                <span class="skill_name">GitHub</span>
+                            <div class="skill_bubble" data-category="tools" data-percent="70" data-full="Docker · 70%"
+                                style="--bx: 59%; --by: 65%; --dur: 4.8s; --delay: -1.5s;">
+                                <i class="fa-brands fa-docker" style="color: #38bdf8;"></i>
+                                <span>Docker</span>
                             </div>
-                            <span class="skill_percent" data-target="90">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 90%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="tools" data-percent="70">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
-                                <i class="fa-brands fa-docker" style="color: #2496ED;"></i>
-                                <span class="skill_name">Docker</span>
-                            </div>
-                            <span class="skill_percent" data-target="70">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 70%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="tools" data-percent="75">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
+                            <div class="skill_bubble" data-category="tools" data-percent="75" data-full="Firebase · 75%"
+                                style="--bx: 76%; --by: 68%; --dur: 5.0s; --delay: -2.6s;">
                                 <i class="fa-solid fa-fire" style="color: #FFCA28;"></i>
-                                <span class="skill_name">Firebase</span>
+                                <span>Firebase</span>
                             </div>
-                            <span class="skill_percent" data-target="75">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 75%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
 
-                    <div class="skill_card" data-category="tools" data-percent="75">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
+                            <!-- Row 4 (Bottom) -->
+                            <div class="skill_bubble" data-category="tools" data-percent="75" data-full="Supabase · 75%"
+                                style="--bx: 39%; --by: 82%; --dur: 4.6s; --delay: -1.0s;">
                                 <i class="fa-solid fa-bolt-lightning" style="color: #3ECF8E;"></i>
-                                <span class="skill_name">Supabase</span>
+                                <span>Supabase</span>
                             </div>
-                            <span class="skill_percent" data-target="75">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 75%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
-                        </div>
-                    </div>
-
-                    <div class="skill_card" data-category="tools" data-percent="65">
-                        <div class="skill_card_top">
-                            <div class="skill_title_group">
+                            <div class="skill_bubble" data-category="tools" data-percent="65" data-full="AWS (Basics · up to ELB) · 65%"
+                                style="--bx: 61%; --by: 82%; --dur: 5.2s; --delay: -2.9s;">
                                 <i class="fa-brands fa-aws" style="color: #FF9900;"></i>
-                                <span class="skill_name">AWS (Basics · up to ELB)</span>
+                                <span>AWS</span>
                             </div>
-                            <span class="skill_percent" data-target="65">0%</span>
-                        </div>
-                        <div class="hud_bar">
-                            <div class="hud_fill" style="--target: 65%;">
-                                <span class="hud_tip"></span>
-                            </div>
-                            <div class="hud_segments"></div>
                         </div>
                     </div>
+                    <div class="orb_ripples" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <p class="orb_hint">Hover any bubble to inspect proficiency · Filter by stack above</p>
                 </div>
             </div>
 
@@ -476,124 +386,106 @@
     </section>
     <section class="Latest_projects" id="latest_projects">
         <h1>Latest <span style="color: aqua;">Projects</span></h1>
-        <div class="projects_containner">
-            <!-- Project 1: Bank Management System -->
-            <a href="https://github.com/Siripurapu-VighnaChaitanya/python_projects/blob/master/project2.py"
-                target="_blank" class="project_card_img">
-                <img src="Images/LatestProjects/projects_cards/bank_management.png" class="face_img"
-                    alt="Bank Management System">
-                <div class="scrollable-gallery">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122043.png"
-                        alt="Screenshot 1">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122233.png"
-                        alt="Screenshot 2">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122247.png"
-                        alt="Screenshot 3">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122257.png"
-                        alt="Screenshot 4">
-                </div>
-                <div class="project_discription">
-                    <h3>Bank Management System (Python CLI)</h3>
-                </div>
-            </a>
+        <p class="galaxy_subtitle">Click any orbiting planet to explore the project card</p>
 
-            <!-- Project 2: Blog Web App -->
-            <a href="https://github.com/Siripurapu-VighnaChaitanya/Flask-Blog-App" target="_blank"
-                class="project_card_img">
-                <img src="Images/LatestProjects/projects_cards/blog_web_app.png" class="face_img" alt="Blog Web App">
-                <div class="scrollable-gallery">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120351.png"
-                        alt="Screenshot 1">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120403.png"
-                        alt="Screenshot 2">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120418.png"
-                        alt="Screenshot 3">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120428.png"
-                        alt="Screenshot 4">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120453.png"
-                        alt="Screenshot 5">
-                </div>
-                <div class="project_discription">
-                    <h3>FastAPI Blog Application</h3>
-                </div>
-            </a>
+        <div class="galaxy_stage" id="galaxyStage">
+            <div class="galaxy_starfield" aria-hidden="true"></div>
 
-            <!-- Project 3: Facial Emotion Recognition -->
-            <a href="https://github.com/Siripurapu-VighnaChaitanya/Facial_Emotion_Recognition" target="_blank"
-                class="project_card_img">
-                <img src="Images/LatestProjects/projects_cards/facial_emotion.png" class="face_img"
-                    alt="Facial Emotion Recognition">
-                <div class="scrollable-gallery">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/facial_emotion_recognition/Screenshot 2026-02-18 122531.png"
-                        alt="Screenshot 1">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/facial_emotion_recognition/Screenshot 2026-02-18 122838.png"
-                        alt="Screenshot 2">
-                </div>
-                <div class="project_discription">
-                    <h3>Facial Emotion Recognition</h3>
-                </div>
-            </a>
+            <!-- Tilted Elliptical Orbit Rings -->
+            <div class="galaxy_orbits" aria-hidden="true">
+                <div class="orbit_ring orbit_1"></div>
+                <div class="orbit_ring orbit_2"></div>
+                <div class="orbit_ring orbit_3"></div>
+                <div class="orbit_ring orbit_4"></div>
+                <div class="orbit_ring orbit_5"></div>
+                <div class="orbit_ring orbit_6"></div>
+            </div>
 
-            <!-- Project 4: Portfolio -->
-            <a href="https://github.com/Siripurapu-VighnaChaitanya/Chaitanya_Portfolio" target="_blank"
-                class="project_card_img">
-                <img src="Images/LatestProjects/projects_cards/portfolio.png" class="face_img" alt="Portfolio Website">
-                <div class="scrollable-gallery">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123159.png"
-                        alt="Screenshot 1">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123214.png"
-                        alt="Screenshot 2">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123229.png"
-                        alt="Screenshot 3">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123241.png"
-                        alt="Screenshot 4">
+            <!-- Central Glowing Hologram Core -->
+            <div class="galaxy_core" aria-hidden="true">
+                <div class="core_sphere">
+                    <span class="core_ring cr1"></span>
+                    <span class="core_ring cr2"></span>
+                    <span class="core_ring cr3"></span>
                 </div>
-                <div class="project_discription">
-                    <h3>Personal Portfolio Website</h3>
-                </div>
-            </a>
+                <span class="core_label">PROJECTS</span>
+            </div>
 
-            <!-- Project 5: Student Management System -->
-            <a href="https://github.com/Siripurapu-VighnaChaitanya/python_projects/blob/master/project1.py"
-                target="_blank" class="project_card_img">
-                <img src="Images/LatestProjects/projects_cards/student_management.png" class="face_img"
-                    alt="Student Management System">
-                <div class="scrollable-gallery">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121816.png"
-                        alt="Screenshot 1">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121832.png"
-                        alt="Screenshot 2">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121845.png"
-                        alt="Screenshot 3">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121909.png"
-                        alt="Screenshot 4">
-                </div>
-                <div class="project_discription">
-                    <h3>Student Management System (Python CLI)</h3>
-                </div>
-            </a>
+            <!-- 6 Orbiting Project Planets -->
+            <div class="galaxy_planets">
+                <button type="button" class="planet_node" data-project="bank" data-orbit="0" data-angle="0.3">
+                    <span class="planet_orb">
+                        <i class="fa-solid fa-building-columns"></i>
+                    </span>
+                    <span class="planet_tag">Bank CLI</span>
+                </button>
 
-            <!-- Project 6: Web Navigator AI Agent -->
-            <a href="https://github.com/Siripurapu-VighnaChaitanya/Web_Navigator_AI_Agent" target="_blank"
-                class="project_card_img">
-                <img src="Images/LatestProjects/projects_cards/web_navigator.png" class="face_img"
-                    alt="Web Navigator AI Agent">
-                <div class="scrollable-gallery">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121138.png"
-                        alt="Screenshot 1">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121153.png"
-                        alt="Screenshot 2">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121228.png"
-                        alt="Screenshot 3">
-                    <img src="Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121252.png"
-                        alt="Screenshot 4">
-                </div>
-                <div class="project_discription">
-                    <h3>Web Navigator AI Agent</h3>
-                </div>
-            </a>
+                <button type="button" class="planet_node" data-project="blog" data-orbit="1" data-angle="1.45">
+                    <span class="planet_orb planet_ringed">
+                        <i class="fa-solid fa-blog"></i>
+                    </span>
+                    <span class="planet_tag">FastAPI Blog</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="emotion" data-orbit="2" data-angle="2.65">
+                    <span class="planet_orb">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </span>
+                    <span class="planet_tag">Emotion AI</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="portfolio" data-orbit="3" data-angle="3.8">
+                    <span class="planet_orb">
+                        <i class="fa-solid fa-globe"></i>
+                    </span>
+                    <span class="planet_tag">Portfolio</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="student" data-orbit="4" data-angle="4.9">
+                    <span class="planet_orb planet_ringed">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </span>
+                    <span class="planet_tag">Student CLI</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="navigator" data-orbit="5" data-angle="5.85">
+                    <span class="planet_orb">
+                        <i class="fa-solid fa-robot"></i>
+                    </span>
+                    <span class="planet_tag">Web Navigator</span>
+                </button>
+            </div>
         </div>
     </section>
+
+    <!-- Project Popup Modal -->
+    <div class="project_modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
+        <div class="project_modal_card">
+            <button type="button" class="modal_close_btn" id="modalCloseBtn" aria-label="Close project popup">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal_gallery">
+                <img id="modalMainImg" src="" alt="Project preview">
+                <button type="button" class="modal_nav modal_prev" id="modalPrevBtn" aria-label="Previous screenshot">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" class="modal_nav modal_next" id="modalNextBtn" aria-label="Next screenshot">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+                <div class="modal_dots" id="modalDots"></div>
+            </div>
+            <div class="modal_body">
+                <span class="modal_stack" id="modalProjectStack"></span>
+                <h2 id="modalProjectTitle"></h2>
+                <p id="modalProjectDesc"></p>
+                <div class="modal_actions">
+                    <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_github_btn">
+                        <i class="fa-brands fa-github"></i> View on GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
     <section class="contact_section" id="contact_section">
         <div class="contact_details_area">
             <h1>Contact<span style="color: aqua;">Me</span></h1>

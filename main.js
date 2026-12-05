@@ -25,45 +25,35 @@ setInterval(() => {
     index = (index + 1) % skills_arr.length
 }, 3000);
 
-// Project Card Slideshow
-const projectCards = document.querySelectorAll('.project_card_img');
+// =============================
+// Certificates Inline Viewer
+// =============================
+(function initCertificatesViewer() {
+    const certBoxes = document.querySelectorAll('.cert_box');
+    const previewImg = document.getElementById('certPreviewImg');
+    const previewTitle = document.getElementById('certPreviewTitle');
+    const previewIssuer = document.getElementById('certPreviewIssuer');
+    const previewDesc = document.getElementById('certPreviewDesc');
 
-projectCards.forEach(card => {
-    const gallery = card.querySelector('.scrollable-gallery');
-    if (!gallery) return;
+    if (!certBoxes.length || !previewImg) return;
 
-    let intervalId;
-    let scrollStep = 0;
-    const images = gallery.querySelectorAll('img');
-    const imageCount = images.length;
+    certBoxes.forEach((box) => {
+        box.addEventListener('click', () => {
+            certBoxes.forEach((b) => b.classList.remove('active'));
+            box.classList.add('active');
 
-    // No need to slide if only 1 or 0 images
-    if (imageCount <= 1) return;
-
-    card.addEventListener('mouseenter', () => {
-        // Start slideshow
-        intervalId = setInterval(() => {
-            const cardWidth = card.clientWidth; // Get current width
-            scrollStep++;
-
-            // If we've scrolled past all images, reset
-            if (scrollStep >= imageCount) {
-                scrollStep = 0;
-                gallery.scrollTo({ left: 0, behavior: 'auto' }); // Instant jump back
-            } else {
-                gallery.scrollTo({ left: scrollStep * cardWidth, behavior: 'smooth' });
-            }
-
-        }, 2000); // Change slide every 2 seconds
+            previewImg.style.opacity = '0.25';
+            setTimeout(() => {
+                previewImg.src = box.dataset.img || '';
+                previewImg.alt = box.dataset.title || 'Certificate preview';
+                previewTitle.textContent = box.dataset.title || '';
+                previewIssuer.textContent = box.dataset.issuer || '';
+                previewDesc.textContent = box.dataset.desc || '';
+                previewImg.style.opacity = '1';
+            }, 140);
+        });
     });
-
-    card.addEventListener('mouseleave', () => {
-        // Stop slideshow and reset to first image
-        clearInterval(intervalId);
-        scrollStep = 0;
-        gallery.scrollTo({ left: 0, behavior: 'smooth' });
-    });
-});
+})();
 
 // Form Submission Popup Logic
 const form = document.querySelector('form');
@@ -94,7 +84,7 @@ function closePopup() {
 // Skills Section Animations
 // =============================
 (function initSkillsAnimations() {
-    const skillCards = document.querySelectorAll('.skill_card');
+    const skillBubbles = document.querySelectorAll('.skill_bubble');
     const profCards = document.querySelectorAll('.prof_card');
     const filterButtons = document.querySelectorAll('.filter_btn');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,7 +99,6 @@ function closePopup() {
         function step(now) {
             const elapsed = now - startTime;
             const progress = Math.min(elapsed / duration, 1);
-            // Ease-out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             el.textContent = `${Math.round(eased * target)}%`;
             if (progress < 1) {
@@ -126,7 +115,7 @@ function closePopup() {
         el.dataset.animated = 'true';
         setTimeout(() => {
             el.classList.add('in-view');
-            const counter = el.querySelector('.skill_percent, .ring_value');
+            const counter = el.querySelector('.ring_value');
             if (counter) {
                 const target = parseInt(counter.dataset.target, 10) || 0;
                 animateCounter(counter, target);
@@ -134,55 +123,46 @@ function closePopup() {
         }, prefersReducedMotion ? 0 : delayMs);
     }
 
-    const observerTargets = [...skillCards, ...profCards];
-
     if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        const idx = observerTargets.indexOf(entry.target);
-                        const delay = (idx % 6) * 80;
-                        revealElement(entry.target, delay);
+                        const idx = [...profCards].indexOf(entry.target);
+                        revealElement(entry.target, (idx % 4) * 90);
                         observer.unobserve(entry.target);
                     }
                 });
             },
             { threshold: 0.15 }
         );
-        observerTargets.forEach((el) => observer.observe(el));
+        profCards.forEach((el) => observer.observe(el));
     } else {
-        observerTargets.forEach((el, idx) => revealElement(el, idx * 60));
+        profCards.forEach((el, idx) => revealElement(el, idx * 80));
     }
 
-    // Category filter tabs with replay animation
+    // Category filter tabs highlight bubbles inside the Water Orb
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             filterButtons.forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
 
             const filter = btn.dataset.filter;
-            let visibleIndex = 0;
-
-            skillCards.forEach((card) => {
-                const match = filter === 'all' || card.dataset.category === filter;
-                if (match) {
-                    card.classList.remove('is-hidden', 'in-view');
-                    card.dataset.animated = 'false';
-                    const counter = card.querySelector('.skill_percent');
-                    if (counter && !prefersReducedMotion) counter.textContent = '0%';
-                    revealElement(card, visibleIndex * 70);
-                    visibleIndex++;
+            skillBubbles.forEach((bubble) => {
+                bubble.classList.remove('is-dimmed', 'is-highlighted');
+                if (filter === 'all') return;
+                if (bubble.dataset.category === filter) {
+                    bubble.classList.add('is-highlighted');
                 } else {
-                    card.classList.add('is-hidden');
+                    bubble.classList.add('is-dimmed');
                 }
             });
         });
     });
 
-    // 3D Magnetic Tilt + Cursor Spotlight
+    // 3D Magnetic Tilt + Cursor Spotlight on Professional Cards
     if (!prefersReducedMotion) {
-        [...skillCards, ...profCards].forEach((card) => {
+        profCards.forEach((card) => {
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
@@ -200,4 +180,215 @@ function closePopup() {
             });
         });
     }
+})();
+
+// =============================
+// Latest Projects: Galaxy Orbit & Modal
+// =============================
+(function initGalaxyProjects() {
+    const stage = document.getElementById('galaxyStage');
+    const planetNodes = document.querySelectorAll('.planet_node');
+    const modal = document.getElementById('projectModal');
+    if (!stage || !planetNodes.length || !modal) return;
+
+    const PROJECTS = {
+        bank: {
+            title: 'Bank Management System (Python CLI)',
+            stack: 'Python · CLI · File/Data Handling',
+            desc: 'Command-line banking application supporting account creation, deposits, withdrawals, balance inquiry, and transaction management.',
+            github: 'https://github.com/Siripurapu-VighnaChaitanya/python_projects/blob/master/project2.py',
+            images: [
+                'Images/LatestProjects/projects_cards/bank_management.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122043.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122233.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122247.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_bank_management/Screenshot 2026-02-18 122257.png'
+            ]
+        },
+        blog: {
+            title: 'FastAPI Blog Application',
+            stack: 'Python · FastAPI · HTML/CSS · MySQL',
+            desc: 'Full-stack blog platform featuring user authentication, post creation, editing, and database-backed content management.',
+            github: 'https://github.com/Siripurapu-VighnaChaitanya/Flask-Blog-App',
+            images: [
+                'Images/LatestProjects/projects_cards/blog_web_app.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120351.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120403.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120418.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120428.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/blog_web_app/Screenshot 2026-02-18 120453.png'
+            ]
+        },
+        emotion: {
+            title: 'Facial Emotion Recognition',
+            stack: 'Python · Deep Learning · OpenCV',
+            desc: 'Computer vision model that detects human faces and classifies facial expressions in real time.',
+            github: 'https://github.com/Siripurapu-VighnaChaitanya/Facial_Emotion_Recognition',
+            images: [
+                'Images/LatestProjects/projects_cards/facial_emotion.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/facial_emotion_recognition/Screenshot 2026-02-18 122531.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/facial_emotion_recognition/Screenshot 2026-02-18 122838.png'
+            ]
+        },
+        portfolio: {
+            title: 'Personal Portfolio Website',
+            stack: 'HTML5 · CSS3 · JavaScript',
+            desc: 'Interactive developer portfolio showcasing my education timeline, certificates, water-orb technical skills, and galaxy projects.',
+            github: 'https://github.com/Siripurapu-VighnaChaitanya/Chaitanya_Portfolio',
+            images: [
+                'Images/LatestProjects/projects_cards/portfolio.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123159.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123214.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123229.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/portfolio/Screenshot 2026-02-18 123241.png'
+            ]
+        },
+        student: {
+            title: 'Student Management System (Python CLI)',
+            stack: 'Python · CLI · CRUD',
+            desc: 'Terminal-based student record management utility for adding, updating, searching, and deleting student profiles.',
+            github: 'https://github.com/Siripurapu-VighnaChaitanya/python_projects/blob/master/project1.py',
+            images: [
+                'Images/LatestProjects/projects_cards/student_management.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121816.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121832.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121845.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Command_Line_using_python_student_management/Screenshot 2026-02-18 121909.png'
+            ]
+        },
+        navigator: {
+            title: 'Web Navigator AI Agent',
+            stack: 'Python · AI Agent · Automation',
+            desc: 'Intelligent web navigation agent capable of interpreting tasks and automating browser-level workflows.',
+            github: 'https://github.com/Siripurapu-VighnaChaitanya/Web_Navigator_AI_Agent',
+            images: [
+                'Images/LatestProjects/projects_cards/web_navigator.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121138.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121153.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121228.png',
+                'Images/LatestProjects/Project_releted_screenshorts_for_scrolling/Web_Navigator_AI_Agent/Screenshot 2026-02-18 121252.png'
+            ]
+        }
+    };
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const baseRadii = [140, 205, 270, 335, 400, 465];
+    const speeds = [0.00042, -0.00033, 0.00027, -0.00022, 0.00018, -0.00014];
+    const angles = Array.from(planetNodes).map((n) => parseFloat(n.dataset.angle) || 0);
+    let isPaused = false;
+    let lastTime = performance.now();
+
+    planetNodes.forEach((node) => {
+        node.addEventListener('mouseenter', () => { isPaused = true; });
+        node.addEventListener('mouseleave', () => { isPaused = false; });
+        node.addEventListener('focus', () => { isPaused = true; });
+        node.addEventListener('blur', () => { isPaused = false; });
+    });
+
+    function positionPlanets(now) {
+        const dt = now - lastTime;
+        lastTime = now;
+        const scaleFactor = Math.min(stage.clientWidth / 1040, 1);
+
+        planetNodes.forEach((node, i) => {
+            const orbitIdx = parseInt(node.dataset.orbit, 10) || i;
+            if (!isPaused && !prefersReducedMotion) {
+                angles[i] += speeds[orbitIdx] * dt;
+            }
+            const rx = baseRadii[orbitIdx] * scaleFactor;
+            const ry = rx * 0.4;
+            const theta = angles[i];
+            const x = Math.cos(theta) * rx;
+            const y = Math.sin(theta) * ry;
+            const depth = (Math.sin(theta) + 1) / 2; // 0 (back) -> 1 (front)
+            const nodeScale = 0.84 + depth * 0.28;
+
+            node.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${nodeScale.toFixed(3)})`;
+            node.style.zIndex = depth > 0.5 ? '9' : '4';
+            node.style.opacity = (0.72 + depth * 0.28).toFixed(2);
+        });
+
+        requestAnimationFrame(positionPlanets);
+    }
+
+    requestAnimationFrame(positionPlanets);
+
+    // Modal Gallery & Controls
+    const mainImg = document.getElementById('modalMainImg');
+    const titleEl = document.getElementById('modalProjectTitle');
+    const stackEl = document.getElementById('modalProjectStack');
+    const descEl = document.getElementById('modalProjectDesc');
+    const githubEl = document.getElementById('modalGithubLink');
+    const dotsEl = document.getElementById('modalDots');
+    const closeBtn = document.getElementById('modalCloseBtn');
+    const prevBtn = document.getElementById('modalPrevBtn');
+    const nextBtn = document.getElementById('modalNextBtn');
+
+    let currentImages = [];
+    let currentImgIdx = 0;
+
+    function renderModalImage() {
+        if (!currentImages.length) return;
+        mainImg.src = currentImages[currentImgIdx];
+        const dots = dotsEl.querySelectorAll('.modal_dot');
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === currentImgIdx));
+    }
+
+    function openProjectModal(key) {
+        const proj = PROJECTS[key];
+        if (!proj) return;
+
+        currentImages = proj.images;
+        currentImgIdx = 0;
+        titleEl.textContent = proj.title;
+        stackEl.textContent = proj.stack;
+        descEl.textContent = proj.desc;
+        githubEl.href = proj.github;
+
+        dotsEl.innerHTML = '';
+        currentImages.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'modal_dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Screenshot ${idx + 1}`);
+            dot.addEventListener('click', () => {
+                currentImgIdx = idx;
+                renderModalImage();
+            });
+            dotsEl.appendChild(dot);
+        });
+
+        renderModalImage();
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        isPaused = true;
+    }
+
+    function closeProjectModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        isPaused = false;
+    }
+
+    planetNodes.forEach((node) => {
+        node.addEventListener('click', () => openProjectModal(node.dataset.project));
+    });
+
+    closeBtn.addEventListener('click', closeProjectModal);
+    prevBtn.addEventListener('click', () => {
+        if (!currentImages.length) return;
+        currentImgIdx = (currentImgIdx - 1 + currentImages.length) % currentImages.length;
+        renderModalImage();
+    });
+    nextBtn.addEventListener('click', () => {
+        if (!currentImages.length) return;
+        currentImgIdx = (currentImgIdx + 1) % currentImages.length;
+        renderModalImage();
+    });
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeProjectModal();
+    });
 })();
