@@ -33,36 +33,28 @@ setInterval(() => {
     let animFrameId = null;
 
     function getActiveScrollTop() {
-        return Math.max(
-            window.scrollY || 0,
-            document.documentElement.scrollTop || 0,
-            document.body.scrollTop || 0
-        );
+        return window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
     }
 
-    function applyScrollTop(y) {
-        window.scrollTo(0, y);
-        if (document.documentElement.scrollTop !== y) document.documentElement.scrollTop = y;
-        if (document.body.scrollTop !== y) document.body.scrollTop = y;
-    }
-
-    function smoothScrollTo(targetY, duration = 750) {
+    function smoothScrollTo(targetY) {
         if (animFrameId) cancelAnimationFrame(animFrameId);
         const startY = getActiveScrollTop();
         const distance = targetY - startY;
         if (Math.abs(distance) < 2) {
-            applyScrollTop(targetY);
+            window.scrollTo({ top: targetY, left: 0, behavior: 'auto' });
             return;
         }
+        const duration = Math.min(1050, Math.max(550, Math.abs(distance) * 0.35));
         const startTime = performance.now();
 
         function step(now) {
             const elapsed = now - startTime;
             const t = Math.min(elapsed / duration, 1);
+            // Quintic ease-in-out for extra silky acceleration and deceleration
             const eased = t < 0.5
-                ? 4 * t * t * t
-                : 1 - Math.pow(-2 * t + 2, 3) / 2;
-            applyScrollTop(startY + distance * eased);
+                ? 16 * t * t * t * t * t
+                : 1 - Math.pow(-2 * t + 2, 5) / 2;
+            window.scrollTo({ top: startY + distance * eased, left: 0, behavior: 'auto' });
             if (t < 1) {
                 animFrameId = requestAnimationFrame(step);
             } else {
@@ -87,16 +79,37 @@ setInterval(() => {
             if (!href || !href.startsWith('#')) return;
             e.preventDefault();
             if (href === '#home' || href === '#') {
-                smoothScrollTo(0, 750);
+                smoothScrollTo(0);
                 return;
             }
             const target = document.querySelector(href);
             if (target) {
                 const top = target.getBoundingClientRect().top + getActiveScrollTop();
-                smoothScrollTo(Math.max(0, top - 20), 700);
+                smoothScrollTo(Math.max(0, top - 20));
             }
         });
     });
+})();
+
+// Show "Portfolio" logo only on Hero section (#home), hide when scrolled down
+(function initHeaderLogoVisibility() {
+    const logo = document.querySelector('.header .logo');
+    const hero = document.getElementById('home');
+    if (!logo || !hero) return;
+
+    function updateLogoState() {
+        const threshold = Math.max(180, hero.offsetHeight * 0.55);
+        const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+        if (scrollTop > threshold) {
+            logo.classList.add('is-hidden');
+        } else {
+            logo.classList.remove('is-hidden');
+        }
+    }
+
+    window.addEventListener('scroll', updateLogoState, { passive: true });
+    window.addEventListener('resize', updateLogoState, { passive: true });
+    updateLogoState();
 })();
 
 // =============================
@@ -430,7 +443,21 @@ function closePopup() {
     const speeds = [0.00042, -0.00033, 0.00027, -0.00022, 0.00018, -0.00014];
     const angles = Array.from(planetNodes).map((n) => parseFloat(n.dataset.angle) || 0);
     let isPaused = false;
+    let isStageVisible = true;
     let lastTime = performance.now();
+
+    if ('IntersectionObserver' in window) {
+        const stageObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    isStageVisible = entry.isIntersecting;
+                    if (isStageVisible) lastTime = performance.now();
+                });
+            },
+            { threshold: 0.01 }
+        );
+        stageObserver.observe(stage);
+    }
 
     planetNodes.forEach((node) => {
         node.addEventListener('mouseenter', () => { isPaused = true; });
@@ -442,25 +469,28 @@ function closePopup() {
     function positionPlanets(now) {
         const dt = now - lastTime;
         lastTime = now;
-        const scaleFactor = Math.min(stage.clientWidth / 1040, 1);
 
-        planetNodes.forEach((node, i) => {
-            const orbitIdx = parseInt(node.dataset.orbit, 10) || i;
-            if (!isPaused && !prefersReducedMotion) {
-                angles[i] += speeds[orbitIdx] * dt;
-            }
-            const rx = baseRadii[orbitIdx] * scaleFactor;
-            const ry = rx * 0.4;
-            const theta = angles[i];
-            const x = Math.cos(theta) * rx;
-            const y = Math.sin(theta) * ry;
-            const depth = (Math.sin(theta) + 1) / 2; // 0 (back) -> 1 (front)
-            const nodeScale = 0.84 + depth * 0.28;
+        if (isStageVisible) {
+            const scaleFactor = Math.min(stage.clientWidth / 1040, 1);
 
-            node.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${nodeScale.toFixed(3)})`;
-            node.style.zIndex = depth > 0.5 ? '9' : '4';
-            node.style.opacity = (0.72 + depth * 0.28).toFixed(2);
-        });
+            planetNodes.forEach((node, i) => {
+                const orbitIdx = parseInt(node.dataset.orbit, 10) || i;
+                if (!isPaused && !prefersReducedMotion) {
+                    angles[i] += speeds[orbitIdx] * dt;
+                }
+                const rx = baseRadii[orbitIdx] * scaleFactor;
+                const ry = rx * 0.4;
+                const theta = angles[i];
+                const x = Math.cos(theta) * rx;
+                const y = Math.sin(theta) * ry;
+                const depth = (Math.sin(theta) + 1) / 2; // 0 (back) -> 1 (front)
+                const nodeScale = 0.84 + depth * 0.28;
+
+                node.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px)) scale(${nodeScale.toFixed(3)})`;
+                node.style.zIndex = depth > 0.5 ? '9' : '4';
+                node.style.opacity = (0.72 + depth * 0.28).toFixed(2);
+            });
+        }
 
         requestAnimationFrame(positionPlanets);
     }
