@@ -32,7 +32,7 @@
                     <h3>And I am a <span class="typing"><b>Web Developer</b></span></h3>
                     <p>Full Stack Developer with hands-on experience in developing end-to-end web applications.
                         Proficient in frontend technologies such as HTML, CSS, JavaScript, and React, and backend
-                        development using Python, Flask, and MySQL. Passionate about building scalable solutions, clean
+                        development using Python, FastAPI, and MySQL. Passionate about building scalable solutions, clean
                         architecture, and continuous learning.</p>
                 </div>
                 <div class="social_media">
@@ -74,7 +74,7 @@
             <div class="about_me_info">
                 I am Siripurapu Chaitanya, a dedicated Full Stack Python Developer with a passion for building robust
                 web applications. My expertise spans both frontend technologies like HTML, CSS, JavaScript, and React,
-                and backend development using Python, Flask, and MySQL. I thrive on creating seamless, user-centric
+                and backend development using Python, FastAPI, and MySQL. I thrive on creating seamless, user-centric
                 experiences that are both visually appealing and highly functional.
 
                 I believe in writing clean, maintainable code and scalable architectures. Whether it's designing
@@ -108,7 +108,7 @@
                 <i class="fa-solid fa-server card_icon"></i>
                 <h1 class="card_heading">Backend Development</h1>
                 <p>
-                    I develop secure backend applications using Python and Flask,
+                    I develop secure backend applications using Python and FastAPI,
                     handling APIs, authentication, and server-side logic.
                 </p>
                 <a href="#" class="btn">Learn More</a>
@@ -156,94 +156,248 @@
 
         </div>
     </section>
-    <section class="skills_area">
-        <div class="tech_skills">
-            <h1>Technical Skills</h1>
-            <div class="skill">
-                <i class="fa-brands fa-html5" style="color: #E34C26;"></i>
-                <h2 class="skill_name">Html</h2>
-                <div class="bar">
-                    <div class="progress" id="html" style="--i:90"><span>90%</span></div>
+    <section class="skills_area" id="my_skills">
+        <h1 class="skills_main_heading">My <span>Skills</span></h1>
+        <div class="skills_wrapper">
+            <div class="tech_skills">
+                <div class="skills_header_row">
+                    <h2>Technical <span>Skills</span></h2>
+                    <div class="skill_filters" role="tablist" aria-label="Filter technical skills">
+                        <button type="button" class="filter_btn active" data-filter="all">All</button>
+                        <button type="button" class="filter_btn" data-filter="frontend">Frontend</button>
+                        <button type="button" class="filter_btn" data-filter="backend">Backend</button>
+                        <button type="button" class="filter_btn" data-filter="tools">Tools</button>
+                    </div>
                 </div>
-            </div>
-            <div class="skill">
-                <i class="fa-brands fa-css3" style="color: #008080;"></i>
-                <h2 class="skill_name">Css</h2>
-                <div class="bar">
-                    <div class="progress" id="css" style="--i:75"><span>75%</span></div>
-                </div>
-            </div>
-            <div class="skill">
-                <i class="fa-brands fa-js" style="color: #F0DB4F;"></i>
-                <h2 class="skill_name">JavaScript</h2>
-                <div class="bar">
-                    <div class="progress" id="javascript" style="--i:70"><span>70%</span></div>
-                </div>
-            </div>
-            <div class="skill">
-                <i class="fa-brands fa-python" style="color: #4B8BBE;"></i>
-                <h2 class="skill_name">Python</h2>
-                <div class="bar">
-                    <div class="progress" id="python" style="--i:85"><span>85%</span></div>
-                </div>
-            </div>
-            <div class="skill">
-                <i class="fa-brands fa-react" style="color: #61DBFB;"></i>
-                <h2 class="skill_name">React js</h2>
-                <div class="bar">
-                    <div class="progress" id="react" style="--i:73"><span>73%</span></div>
-                </div>
-            </div>
-            <div class="skill">
-                <i class="fa-brands fa-git-alt" style="color: #F1502F;"></i>
-                <h2 class="skill_name">Git</h2>
-                <div class="bar">
-                    <div class="progress" id="git" style="--i:85"><span>85%</span></div>
-                </div>
-            </div>
-            <div class="skill">
-                <i class="fa-brands fa-github" style="color: #6cc644;"></i>
-                <h2 class="skill_name">Github </h2>
-                <div class="bar">
-                    <div class="progress" id="github" style="--i:90"><span>90%</span></div>
-                </div>
-            </div>
-            <div class="skill">
-                <i class="fa-solid fa-database" style="color: #00758F;"></i>
-                <h2 class="skill_name">MySQL</h2>
-                <div class="bar">
-                    <div class="progress" id="mysql" style="--i:80"><span>80%</span></div>
+
+                <div class="tech_skills_grid">
+                    <div class="skill_card" data-category="frontend" data-percent="90">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-html5" style="color: #E34C26;"></i>
+                                <span class="skill_name">HTML</span>
+                            </div>
+                            <span class="skill_percent" data-target="90">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 90%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="frontend" data-percent="75">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-css3" style="color: #264de4;"></i>
+                                <span class="skill_name">CSS</span>
+                            </div>
+                            <span class="skill_percent" data-target="75">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 75%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="frontend" data-percent="70">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-js" style="color: #F0DB4F;"></i>
+                                <span class="skill_name">JavaScript</span>
+                            </div>
+                            <span class="skill_percent" data-target="70">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 70%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="backend" data-percent="85">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-python" style="color: #4B8BBE;"></i>
+                                <span class="skill_name">Python</span>
+                            </div>
+                            <span class="skill_percent" data-target="85">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 85%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="frontend" data-percent="73">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-react" style="color: #61DBFB;"></i>
+                                <span class="skill_name">React.js</span>
+                            </div>
+                            <span class="skill_percent" data-target="73">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 73%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="tools" data-percent="85">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-git-alt" style="color: #F1502F;"></i>
+                                <span class="skill_name">Git</span>
+                            </div>
+                            <span class="skill_percent" data-target="85">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 85%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="tools" data-percent="90">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-brands fa-github" style="color: #6cc644;"></i>
+                                <span class="skill_name">GitHub</span>
+                            </div>
+                            <span class="skill_percent" data-target="90">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 90%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="backend" data-percent="80">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-solid fa-database" style="color: #00758F;"></i>
+                                <span class="skill_name">MySQL</span>
+                            </div>
+                            <span class="skill_percent" data-target="80">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 80%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill_card" data-category="backend" data-percent="75">
+                        <div class="skill_card_top">
+                            <div class="skill_title_group">
+                                <i class="fa-solid fa-bolt" style="color: #009688;"></i>
+                                <span class="skill_name">FastAPI</span>
+                            </div>
+                            <span class="skill_percent" data-target="75">0%</span>
+                        </div>
+                        <div class="hud_bar">
+                            <div class="hud_fill" style="--target: 75%;">
+                                <span class="hud_tip"></span>
+                            </div>
+                            <div class="hud_segments"></div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="skill">
-                <i class="fa-solid fa-flask" style="color: #ffffff;"></i>
-                <h2 class="skill_name">Flask</h2>
-                <div class="bar">
-                    <div class="progress" id="flask" style="--i:75"><span>75%</span></div>
-                </div>
-            </div>
+            <div class="prof_skills">
+                <h2 class="prof_heading">Professional <span>Skills</span></h2>
+                <div class="sub_prof">
+                    <div class="prof_card" data-percent="60">
+                        <div class="orbital_ring">
+                            <svg class="ring_svg" viewBox="0 0 140 140">
+                                <circle class="ring_orbit" cx="70" cy="70" r="64"></circle>
+                                <circle class="ring_track" cx="70" cy="70" r="52"></circle>
+                                <circle class="ring_progress" cx="70" cy="70" r="52" style="--per: 60;"></circle>
+                            </svg>
+                            <span class="ring_value" data-target="60">0%</span>
+                        </div>
+                        <h3 class="prof_skill_name">Communication</h3>
+                        <p class="prof_skill_note">Clear documentation &amp; team sync</p>
+                    </div>
 
+                    <div class="prof_card" data-percent="75">
+                        <div class="orbital_ring">
+                            <svg class="ring_svg" viewBox="0 0 140 140">
+                                <circle class="ring_orbit" cx="70" cy="70" r="64"></circle>
+                                <circle class="ring_track" cx="70" cy="70" r="52"></circle>
+                                <circle class="ring_progress" cx="70" cy="70" r="52" style="--per: 75;"></circle>
+                            </svg>
+                            <span class="ring_value" data-target="75">0%</span>
+                        </div>
+                        <h3 class="prof_skill_name">Creativity</h3>
+                        <p class="prof_skill_note">Interactive UI &amp; fresh solutions</p>
+                    </div>
 
-        </div>
-        <div class="prof_skills">
-            <h1 class="prof_heading">Professional Skills</h1>
-            <div class="sub_prof">
-                <div class="circle" style="--per:60">
-                    <span class="Prof_skill_name">Communication</span>
-                    <span>60%</span>
+                    <div class="prof_card" data-percent="70">
+                        <div class="orbital_ring">
+                            <svg class="ring_svg" viewBox="0 0 140 140">
+                                <circle class="ring_orbit" cx="70" cy="70" r="64"></circle>
+                                <circle class="ring_track" cx="70" cy="70" r="52"></circle>
+                                <circle class="ring_progress" cx="70" cy="70" r="52" style="--per: 70;"></circle>
+                            </svg>
+                            <span class="ring_value" data-target="70">0%</span>
+                        </div>
+                        <h3 class="prof_skill_name">Problem Solving</h3>
+                        <p class="prof_skill_note">Debugging &amp; clean architecture</p>
+                    </div>
+
+                    <div class="prof_card" data-percent="85">
+                        <div class="orbital_ring">
+                            <svg class="ring_svg" viewBox="0 0 140 140">
+                                <circle class="ring_orbit" cx="70" cy="70" r="64"></circle>
+                                <circle class="ring_track" cx="70" cy="70" r="52"></circle>
+                                <circle class="ring_progress" cx="70" cy="70" r="52" style="--per: 85;"></circle>
+                            </svg>
+                            <span class="ring_value" data-target="85">0%</span>
+                        </div>
+                        <h3 class="prof_skill_name">Team Work</h3>
+                        <p class="prof_skill_note">Collaborative full-stack delivery</p>
+                    </div>
                 </div>
-                <div class="circle" style="--per:75">
-                    <span class="Prof_skill_name">Creativity</span>
-                    <span>75%</span>
-                </div>
-                <div class="circle" style="--per:70">
-                    <span class="Prof_skill_name">Problem Solving</span>
-                    <span>70%</span>
-                </div>
-                <div class="circle" style="--per:85">
-                    <span class="Prof_skill_name">Team Work</span>
-                    <span>85%</span>
+
+                <!-- Animated Competency Radar -->
+                <div class="radar_card">
+                    <div class="radar_title">Competency <span>Radar</span></div>
+                    <svg class="radar_svg" viewBox="0 0 260 220" aria-label="Professional skills radar chart">
+                        <!-- Concentric diamond grid (center 130,110, max radius 72) -->
+                        <polygon class="radar_grid" points="130,38 202,110 130,182 58,110"></polygon>
+                        <polygon class="radar_grid" points="130,56 184,110 130,164 76,110"></polygon>
+                        <polygon class="radar_grid" points="130,74 166,110 130,146 94,110"></polygon>
+                        <polygon class="radar_grid" points="130,92 148,110 130,128 112,110"></polygon>
+                        <line class="radar_axis" x1="130" y1="38" x2="130" y2="182"></line>
+                        <line class="radar_axis" x1="58" y1="110" x2="202" y2="110"></line>
+
+                        <!-- Data polygon: Top=Team Work(85%=61.2), Right=Creativity(75%=54), Bottom=Problem Solving(70%=50.4), Left=Communication(60%=43.2) -->
+                        <polygon class="radar_shape" points="130,48.8 184,110 130,160.4 86.8,110"></polygon>
+
+                        <circle class="radar_dot" cx="130" cy="48.8" r="4"></circle>
+                        <circle class="radar_dot" cx="184" cy="110" r="4"></circle>
+                        <circle class="radar_dot" cx="130" cy="160.4" r="4"></circle>
+                        <circle class="radar_dot" cx="86.8" cy="110" r="4"></circle>
+
+                        <text class="radar_label" x="130" y="24" text-anchor="middle">Team Work (85%)</text>
+                        <text class="radar_label" x="208" y="114" text-anchor="start">Creativity</text>
+                        <text class="radar_label" x="130" y="204" text-anchor="middle">Problem Solving (70%)</text>
+                        <text class="radar_label" x="52" y="114" text-anchor="end">Comm.</text>
+                    </svg>
                 </div>
             </div>
         </div>
@@ -288,7 +442,7 @@
                         alt="Screenshot 5">
                 </div>
                 <div class="project_discription">
-                    <h3>Flask Blog Application</h3>
+                    <h3>FastAPI Blog Application</h3>
                 </div>
             </a>
 
