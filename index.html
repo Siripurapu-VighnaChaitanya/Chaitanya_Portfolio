@@ -132,6 +132,8 @@
                 </div>
             </div>
 
+            <div class="column_divider" aria-hidden="true"></div>
+
             <!-- Right Half: Certificates Boxes + Inline Viewer -->
             <div class="certificates_half">
                 <h2 class="journey_sub_heading"><i class="fa-solid fa-award"></i> My <span>Certificates</span></h2>
@@ -219,22 +221,30 @@
 
                 <!-- 3D Glowing Water-Filled Glass Sphere -->
                 <div class="water_orb_stage">
-                    <div class="water_orb" id="waterOrb">
-                        <div class="orb_glass_highlight" aria-hidden="true"></div>
-                        <div class="orb_water" aria-hidden="true">
-                            <div class="water_wave water_wave_back"></div>
-                            <div class="water_wave water_wave_front"></div>
-                            <span class="micro_bubble mb1"></span>
-                            <span class="micro_bubble mb2"></span>
-                            <span class="micro_bubble mb3"></span>
-                            <span class="micro_bubble mb4"></span>
-                            <span class="micro_bubble mb5"></span>
-                            <span class="micro_bubble mb6"></span>
-                            <span class="micro_bubble mb7"></span>
-                            <span class="micro_bubble mb8"></span>
-                        </div>
+                    <div class="orb_frame">
+                        <div class="orb_outer_ring" aria-hidden="true"></div>
+                        <div class="water_orb" id="waterOrb">
+                            <div class="orb_glass_highlight" aria-hidden="true"></div>
+                            <div class="orb_caustics" aria-hidden="true"></div>
+                            <div class="orb_water" aria-hidden="true">
+                                <svg class="water_wave_svg wave_back" viewBox="0 0 1200 80" preserveAspectRatio="none">
+                                    <path d="M0,36 C150,72 300,0 450,36 C600,72 750,0 900,36 C1050,72 1125,18 1200,36 L1200,80 L0,80 Z"></path>
+                                </svg>
+                                <svg class="water_wave_svg wave_front" viewBox="0 0 1200 80" preserveAspectRatio="none">
+                                    <path d="M0,42 C180,8 360,72 540,42 C720,12 900,72 1080,42 C1140,32 1170,38 1200,42 L1200,80 L0,80 Z"></path>
+                                </svg>
+                                <div class="water_body"></div>
+                                <span class="micro_bubble mb1"></span>
+                                <span class="micro_bubble mb2"></span>
+                                <span class="micro_bubble mb3"></span>
+                                <span class="micro_bubble mb4"></span>
+                                <span class="micro_bubble mb5"></span>
+                                <span class="micro_bubble mb6"></span>
+                                <span class="micro_bubble mb7"></span>
+                                <span class="micro_bubble mb8"></span>
+                            </div>
 
-                        <div class="orb_bubbles_layer">
+                            <div class="orb_bubbles_layer">
                             <!-- Row 1 (Upper Water) -->
                             <div class="skill_bubble" data-category="backend" data-percent="85" data-full="Python · 85%"
                                 style="--bx: 23%; --by: 34%; --dur: 4.4s; --delay: -0.4s;">
@@ -318,13 +328,15 @@
                                 <span>AWS</span>
                             </div>
                         </div>
+                        </div>
                     </div>
                     <div class="orb_ripples" aria-hidden="true">
                         <span></span><span></span><span></span>
                     </div>
-                    <p class="orb_hint">Hover any bubble to inspect proficiency · Filter by stack above</p>
                 </div>
             </div>
+
+            <div class="column_divider" aria-hidden="true"></div>
 
             <div class="prof_skills">
                 <h2 class="prof_heading">Professional <span>Skills</span></h2>
@@ -386,10 +398,11 @@
     </section>
     <section class="Latest_projects" id="latest_projects">
         <h1>Latest <span style="color: aqua;">Projects</span></h1>
-        <p class="galaxy_subtitle">Click any orbiting planet to explore the project card</p>
 
         <div class="galaxy_stage" id="galaxyStage">
+            <div class="galaxy_nebula" aria-hidden="true"></div>
             <div class="galaxy_starfield" aria-hidden="true"></div>
+            <div class="galaxy_shooting_star" aria-hidden="true"></div>
 
             <!-- Tilted Elliptical Orbit Rings -->
             <div class="galaxy_orbits" aria-hidden="true">
