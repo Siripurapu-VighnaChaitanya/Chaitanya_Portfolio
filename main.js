@@ -103,26 +103,25 @@ setInterval(() => {
 // Staggered Education Timeline & Section Scroll-Reveal
 // =============================
 (function initScrollReveals() {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const eduItems = Array.from(document.querySelectorAll('.edu_item'));
 
     const revealGroups = [
         { selector: '.about h1', cls: 'scroll-reveal', delay: 0 },
-        { selector: '.about .profile', cls: 'scroll-reveal-left', delay: 100 },
-        { selector: '.about .about_me_info', cls: 'scroll-reveal-right', delay: 200 },
+        { selector: '.about .profile', cls: 'scroll-reveal-left', delay: 80 },
+        { selector: '.about .about_me_info', cls: 'scroll-reveal-right', delay: 160 },
         { selector: '.mysection .heading', cls: 'scroll-reveal', delay: 0 },
-        { selector: '.education_half .journey_sub_heading', cls: 'scroll-reveal-left', delay: 80 },
-        { selector: '.certificates_half .journey_sub_heading', cls: 'scroll-reveal-right', delay: 80 },
-        { selector: '.cert_boxes', cls: 'scroll-reveal', delay: 160 },
-        { selector: '.cert_viewer_col', cls: 'scroll-reveal-right', delay: 240 },
+        { selector: '.education_half .journey_sub_heading', cls: 'scroll-reveal-left', delay: 60 },
+        { selector: '.certificates_half .journey_sub_heading', cls: 'scroll-reveal-right', delay: 60 },
+        { selector: '.cert_boxes', cls: 'scroll-reveal', delay: 120 },
+        { selector: '.cert_viewer_col', cls: 'scroll-reveal-right', delay: 180 },
         { selector: '.skills_main_heading', cls: 'scroll-reveal', delay: 0 },
-        { selector: '.tech_skills .skills_header_row', cls: 'scroll-reveal', delay: 80 },
-        { selector: '.water_orb_stage', cls: 'scroll-reveal', delay: 160 },
-        { selector: '.prof_heading', cls: 'scroll-reveal', delay: 80 },
+        { selector: '.tech_skills .skills_header_row', cls: 'scroll-reveal', delay: 60 },
+        { selector: '.water_orb_stage', cls: 'scroll-reveal', delay: 120 },
+        { selector: '.prof_heading', cls: 'scroll-reveal', delay: 60 },
         { selector: '.Latest_projects h1', cls: 'scroll-reveal', delay: 0 },
-        { selector: '.galaxy_stage', cls: 'scroll-reveal', delay: 140 },
-        { selector: '.contact_info_col', cls: 'scroll-reveal-left', delay: 80 },
-        { selector: '.contact_glass_card', cls: 'scroll-reveal-right', delay: 180 }
+        { selector: '.galaxy_stage', cls: 'scroll-reveal', delay: 100 },
+        { selector: '.contact_info_col', cls: 'scroll-reveal-left', delay: 60 },
+        { selector: '.contact_glass_card', cls: 'scroll-reveal-right', delay: 140 }
     ];
 
     const revealElements = [];
@@ -134,49 +133,50 @@ setInterval(() => {
         revealElements.push(el);
     });
 
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-        eduItems.forEach((el) => el.classList.add('is-revealed'));
-        revealElements.forEach((el) => el.classList.add('is-revealed'));
-        return;
+    eduItems.forEach((item, idx) => {
+        item.dataset.revealDelay = String(idx * 140);
+    });
+
+    const allTargets = [...revealElements, ...eduItems];
+
+    function revealItem(el) {
+        if (el.dataset.revealed === 'true') return;
+        el.dataset.revealed = 'true';
+        const delay = parseInt(el.dataset.revealDelay || '0', 10);
+        setTimeout(() => {
+            el.classList.add('is-revealed');
+        }, delay);
     }
 
-    // Sequential reveal for Education Timeline items one by one
-    const eduTimeline = document.querySelector('.edu_timeline');
-    if (eduTimeline && eduItems.length) {
-        const eduObserver = new IntersectionObserver(
+    function checkVisibleOnScroll() {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        allTargets.forEach((el) => {
+            if (el.dataset.revealed === 'true') return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= vh * 0.94 && rect.bottom >= 0) {
+                revealItem(el);
+            }
+        });
+    }
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        eduItems.forEach((item, idx) => {
-                            setTimeout(() => {
-                                item.classList.add('is-revealed');
-                            }, idx * 220);
-                        });
-                        eduObserver.unobserve(entry.target);
+                        revealItem(entry.target);
+                        observer.unobserve(entry.target);
                     }
                 });
             },
-            { threshold: 0.15 }
+            { threshold: 0.02, rootMargin: '0px 0px -30px 0px' }
         );
-        eduObserver.observe(eduTimeline);
+        allTargets.forEach((el) => observer.observe(el));
     }
 
-    // Section-by-section scroll reveal
-    const sectionObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    const delay = parseInt(entry.target.dataset.revealDelay || '0', 10);
-                    setTimeout(() => {
-                        entry.target.classList.add('is-revealed');
-                    }, delay);
-                    sectionObserver.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.12 }
-    );
-    revealElements.forEach((el) => sectionObserver.observe(el));
+    window.addEventListener('scroll', checkVisibleOnScroll, { passive: true });
+    window.addEventListener('resize', checkVisibleOnScroll, { passive: true });
+    checkVisibleOnScroll();
 })();
 
 // =============================
