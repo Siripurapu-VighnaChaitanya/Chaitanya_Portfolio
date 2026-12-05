@@ -330,6 +330,10 @@ function closePopup() {
     // 3D Magnetic Tilt + Cursor Spotlight on Professional Cards
     if (!prefersReducedMotion) {
         profCards.forEach((card) => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'opacity 0.6s ease, transform 0.08s ease-out, border-color 0.3s ease, box-shadow 0.3s ease';
+            });
+
             card.addEventListener('mousemove', (e) => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
@@ -343,6 +347,7 @@ function closePopup() {
             });
 
             card.addEventListener('mouseleave', () => {
+                card.style.transition = 'opacity 0.6s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease';
                 card.style.transform = '';
             });
         });
@@ -586,6 +591,10 @@ function closePopup() {
     if (!frames.length || prefersReducedMotion) return;
 
     frames.forEach((frame) => {
+        frame.addEventListener('mouseenter', () => {
+            frame.style.transition = 'transform 0.08s ease-out';
+        });
+
         frame.addEventListener('mousemove', (e) => {
             const rect = frame.getBoundingClientRect();
             const x = (e.clientX - rect.left) / rect.width - 0.5;
@@ -596,6 +605,7 @@ function closePopup() {
         });
 
         frame.addEventListener('mouseleave', () => {
+            frame.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
             frame.style.transform = '';
         });
     });
