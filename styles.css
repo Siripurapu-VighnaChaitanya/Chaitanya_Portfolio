@@ -95,12 +95,16 @@ span {
 
 .ai_circuit_wrap {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    left: 52%;
+    top: 52%;
+    transform: translate(-50%, -50%);
+    width: min(760px, 60vw);
+    height: min(480px, 66vh);
     pointer-events: none;
     z-index: 0;
     overflow: hidden;
+    -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 58%, transparent 100%);
+    mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 58%, transparent 100%);
 }
 
 .ai_circuit_svg {
@@ -2332,6 +2336,14 @@ span {
     
     .home {
         height: auto;
+    }
+
+    .ai_circuit_wrap {
+        left: 50%;
+        top: 50%;
+        width: min(560px, 92vw);
+        height: 340px;
+        opacity: 0.72;
     }
 
     .home-content .profile {
