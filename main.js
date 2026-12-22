@@ -359,8 +359,15 @@ function closePopup() {
 // =============================
 (function initGalaxyProjects() {
     const stage = document.getElementById('galaxyStage');
+    const scene3d = document.getElementById('galaxyScene3d');
+    const galaxyOrbits = stage ? stage.querySelector('.galaxy_orbits') : null;
+    const fxCanvas = document.getElementById('galaxyFxCanvas');
     const planetNodes = document.querySelectorAll('.planet_node');
+    const orbitRunners = document.querySelectorAll('.orbit_runner');
     const modal = document.getElementById('projectModal');
+    const modalShell = document.getElementById('projectModalShell');
+    const modalGlare = document.getElementById('modalCursorGlare');
+    const modalGallery = document.getElementById('modalGallery');
     if (!stage || !planetNodes.length || !modal) return;
 
     const PROJECTS = {
@@ -483,13 +490,52 @@ function closePopup() {
         }
     };
 
+    const PROJECT_KEYS = Object.keys(PROJECTS);
+    let currentProjKey = PROJECT_KEYS[0];
+
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const baseRadii = [155, 235, 315, 395, 480];
     const speeds = [0.00038, -0.00030, 0.00024, -0.00019, 0.00015];
     const angles = Array.from(planetNodes).map((n) => parseFloat(n.dataset.angle) || 0);
+    const runnerAngles = Array.from(orbitRunners).map((r) => parseFloat(r.dataset.angle) || 0);
     let isPaused = false;
     let isStageVisible = true;
     let lastTime = performance.now();
+
+    // Dynamic starfield & drifting stardust canvas behind galaxy orbits
+    let fxStars = [];
+    let fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+    function resizeGalaxyFx() {
+        if (!fxCanvas || !fxCtx) return;
+        const w = stage.clientWidth || 1100;
+        const h = stage.clientHeight || 620;
+        fxCanvas.width = w;
+        fxCanvas.height = h;
+        fxStars = Array.from({ length: 95 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.6 + Math.random() * 1.8,
+            a: 0.25 + Math.random() * 0.75,
+            tw: 0.001 + Math.random() * 0.003,
+            ph: Math.random() * Math.PI * 2,
+            hue: Math.random() > 0.72 ? '165, 243, 252' : (Math.random() > 0.5 ? '196, 181, 253' : '255, 255, 255')
+        }));
+    }
+    resizeGalaxyFx();
+    window.addEventListener('resize', resizeGalaxyFx, { passive: true });
+
+    // Subtle 3D mouse-tilt depth parallax inside #galaxyStage
+    if (scene3d && !prefersReducedMotion) {
+        stage.addEventListener('mousemove', (e) => {
+            const rect = stage.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            scene3d.style.transform = `perspective(1200px) rotateX(${(-y * 8).toFixed(2)}deg) rotateY(${(x * 10).toFixed(2)}deg)`;
+        }, { passive: true });
+        stage.addEventListener('mouseleave', () => {
+            scene3d.style.transform = '';
+        });
+    }
 
     if ('IntersectionObserver' in window) {
         const stageObserver = new IntersectionObserver(
@@ -517,6 +563,9 @@ function closePopup() {
 
         if (isStageVisible) {
             const scaleFactor = Math.min(stage.clientWidth / 1040, 1);
+            if (galaxyOrbits) {
+                galaxyOrbits.style.setProperty('--orbit-scale', scaleFactor.toFixed(4));
+            }
 
             planetNodes.forEach((node, i) => {
                 const orbitIdx = parseInt(node.dataset.orbit, 10) || i;
@@ -535,6 +584,32 @@ function closePopup() {
                 node.style.zIndex = depth > 0.5 ? '9' : '4';
                 node.style.opacity = (0.72 + depth * 0.28).toFixed(2);
             });
+
+            // Traveling glowing signal runners along each orbit path
+            orbitRunners.forEach((runner, idx) => {
+                const orbitIdx = parseInt(runner.dataset.orbit, 10) || idx;
+                if (!prefersReducedMotion) {
+                    runnerAngles[idx] += speeds[orbitIdx] * dt * -2.2;
+                }
+                const rx = baseRadii[orbitIdx] * scaleFactor;
+                const ry = rx * 0.4;
+                const x = Math.cos(runnerAngles[idx]) * rx;
+                const y = Math.sin(runnerAngles[idx]) * ry;
+                runner.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
+            });
+
+            // Render twinkling cosmic starfield canvas
+            if (fxCtx && fxCanvas) {
+                fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+                for (let s = 0; s < fxStars.length; s++) {
+                    const st = fxStars[s];
+                    const alpha = prefersReducedMotion ? st.a : (0.18 + 0.82 * (0.5 + 0.5 * Math.sin(now * st.tw + st.ph)) * st.a);
+                    fxCtx.beginPath();
+                    fxCtx.fillStyle = `rgba(${st.hue}, ${alpha.toFixed(3)})`;
+                    fxCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                    fxCtx.fill();
+                }
+            }
         }
 
         requestAnimationFrame(positionPlanets);
@@ -553,6 +628,9 @@ function closePopup() {
     const techChipsEl = document.getElementById('modalTechChips');
     const liveEl = document.getElementById('modalLiveLink');
     const githubEl = document.getElementById('modalGithubLink');
+    const indexBadgeEl = document.getElementById('modalIndexBadge');
+    const prevProjBtn = document.getElementById('modalPrevProjBtn');
+    const nextProjBtn = document.getElementById('modalNextProjBtn');
     const dotsEl = document.getElementById('modalDots');
     const closeBtn = document.getElementById('modalCloseBtn');
     const prevBtn = document.getElementById('modalPrevBtn');
@@ -582,6 +660,24 @@ function closePopup() {
     function openProjectModal(key) {
         const proj = PROJECTS[key];
         if (!proj) return;
+        currentProjKey = key;
+        const projIdx = PROJECT_KEYS.indexOf(key);
+
+        if (modalShell) {
+            modalShell.style.setProperty('--proj-accent', proj.accent || '#00e5ff');
+            modalShell.style.setProperty('--proj-glow', proj.glow || 'rgba(0, 229, 255, 0.34)');
+        }
+        if (indexBadgeEl && projIdx >= 0) {
+            indexBadgeEl.textContent = `${String(projIdx + 1).padStart(2, '0')} / ${String(PROJECT_KEYS.length).padStart(2, '0')}`;
+        }
+
+        // Retrigger smooth cover shine & staggered card text animations on open/switch
+        modal.classList.remove('is-revealed');
+        if (modalGallery) {
+            modalGallery.classList.remove('is-shining');
+            void modalGallery.offsetWidth;
+            modalGallery.classList.add('is-shining');
+        }
 
         currentImages = Array.isArray(proj.images) ? proj.images : [];
         currentImgIdx = 0;
@@ -635,17 +731,49 @@ function closePopup() {
         renderModalImage();
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => modal.classList.add('is-revealed'));
         isPaused = true;
     }
 
+    function stepProject(dir) {
+        const idx = PROJECT_KEYS.indexOf(currentProjKey);
+        const nextIdx = (idx + dir + PROJECT_KEYS.length) % PROJECT_KEYS.length;
+        openProjectModal(PROJECT_KEYS[nextIdx]);
+    }
+
+    if (prevProjBtn) prevProjBtn.addEventListener('click', () => stepProject(-1));
+    if (nextProjBtn) nextProjBtn.addEventListener('click', () => stepProject(1));
+
+    // Interactive 3D tilt + spotlight gleam on the opened project showcase card
+    if (modalShell && !prefersReducedMotion) {
+        modalShell.addEventListener('mousemove', (e) => {
+            const rect = modalShell.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            modalShell.style.transform = `translateY(0) rotateX(${((0.5 - py) * 5).toFixed(2)}deg) rotateY(${((px - 0.5) * 6).toFixed(2)}deg)`;
+            if (modalGlare) {
+                modalGlare.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+                modalGlare.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+            }
+        }, { passive: true });
+        modalShell.addEventListener('mouseleave', () => {
+            modalShell.style.transform = '';
+        });
+    }
+
     function closeProjectModal() {
-        modal.classList.remove('open');
+        modal.classList.remove('open', 'is-revealed');
         modal.setAttribute('aria-hidden', 'true');
+        if (modalShell) modalShell.style.transform = '';
         isPaused = false;
     }
 
     planetNodes.forEach((node) => {
         node.addEventListener('click', () => openProjectModal(node.dataset.project));
+    });
+
+    document.querySelectorAll('.galaxy_mobile_pill').forEach((pill) => {
+        pill.addEventListener('click', () => openProjectModal(pill.dataset.project));
     });
 
     closeBtn.addEventListener('click', closeProjectModal);
@@ -873,28 +1001,26 @@ function closePopup() {
 })();
 (function initProfileOrbitalTilt() {
     const aboutSection = document.getElementById('about');
-    const frame = document.querySelector('#about .orbital_profile_frame');
+    const tiltWrap = document.querySelector('#about .about_carousel_tilt');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!aboutSection || !frame || prefersReducedMotion) return;
+    if (!aboutSection || !tiltWrap || prefersReducedMotion) return;
 
     function resetTilt() {
-        frame.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
-        frame.style.transform = '';
+        tiltWrap.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+        tiltWrap.style.transform = 'rotateX(-6deg)';
     }
 
     aboutSection.addEventListener('mouseenter', () => {
-        frame.style.transition = 'transform 0.14s ease-out';
+        tiltWrap.style.transition = 'transform 0.16s ease-out';
     });
 
     aboutSection.addEventListener('mousemove', (e) => {
         const rect = aboutSection.getBoundingClientRect();
         const x = (e.clientX - rect.left) / rect.width - 0.5;
         const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotateY = x * 16;
-        const rotateX = -y * 12;
-        const shiftX = x * 12;
-        const shiftY = y * 8;
-        frame.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0)`;
+        const rotateX = -6 - y * 10;
+        const rotateY = x * 12;
+        tiltWrap.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translate3d(${(x * 10).toFixed(1)}px, ${(y * 6).toFixed(1)}px, 0)`;
     }, { passive: true });
 
     aboutSection.addEventListener('mouseleave', resetTilt);

@@ -22,7 +22,7 @@
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills_area">Skills</a>
-            <a href="#latest_projects">Portfolio</a>
+            <a href="#latest_projects">Projects</a>
             <a href="#contact_section">Contact</a>
         </nav>
         <i class='bx bx-menu' id="menu-icon"></i>
@@ -89,19 +89,30 @@
     <section class="about" id="about">
         <h1>About <span>Me</span></h1>
         <div class="about_me">
-            <div class="profile">
-                <div class="orbital_profile_frame orbital_profile_frame--fullbody">
-                    <div class="orbital_backdrop_blur" aria-hidden="true"></div>
-                    <div class="orbital_dashed_ring" aria-hidden="true">
-                        <span class="orbit_dot od1"></span>
-                        <span class="orbit_dot od2"></span>
-                        <span class="orbit_dot od3"></span>
-                        <span class="orbit_dot od4"></span>
-                    </div>
-                    <div class="orbital_ellipse_glow" aria-hidden="true"></div>
-                    <div class="orbital_ellipse_ring" aria-hidden="true"></div>
-                    <div class="orbital_circle_border">
-                        <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body portrait in tailored suit">
+            <div class="profile about_carousel_col">
+                <div class="about_carousel_stage" aria-label="Rotating 3D showcase of Siripurapu Vighna Chaitanya in tailored suit">
+                    <div class="about_carousel_floor" aria-hidden="true"></div>
+                    <div class="about_carousel_tilt">
+                        <div class="about_carousel_ring">
+                            <div class="about_carousel_card" style="--i: 0;">
+                                <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body suit portrait">
+                            </div>
+                            <div class="about_carousel_card" style="--i: 1;">
+                                <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body suit portrait">
+                            </div>
+                            <div class="about_carousel_card" style="--i: 2;">
+                                <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body suit portrait">
+                            </div>
+                            <div class="about_carousel_card" style="--i: 3;">
+                                <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body suit portrait">
+                            </div>
+                            <div class="about_carousel_card" style="--i: 4;">
+                                <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body suit portrait">
+                            </div>
+                            <div class="about_carousel_card" style="--i: 5;">
+                                <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body suit portrait">
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -126,6 +137,7 @@
                 </div>
             </div>
         </div>
+
     </section>
     <section class="mysection" id="skills_area">
         <h1 class="heading">My <span>Journey</span></h1>
@@ -397,6 +409,7 @@
                 </div>
             </div>
         </div>
+
     </section>
     <section class="skills_area" id="my_skills">
         <h1 class="skills_main_heading">My <span>Skills</span></h1>
@@ -588,36 +601,48 @@
                 </div>
             </div>
         </div>
+
     </section>
     <section class="Latest_projects" id="latest_projects">
         <h1>Latest <span style="color: aqua;">Projects</span></h1>
 
         <div class="galaxy_stage" id="galaxyStage">
             <div class="galaxy_nebula" aria-hidden="true"></div>
+            <div class="galaxy_spiral_arms" aria-hidden="true"></div>
+            <canvas class="galaxy_fx_canvas" id="galaxyFxCanvas" aria-hidden="true"></canvas>
             <div class="galaxy_starfield" aria-hidden="true"></div>
             <div class="galaxy_shooting_star" aria-hidden="true"></div>
+            <div class="galaxy_shooting_star galaxy_shooting_star--two" aria-hidden="true"></div>
 
             <!-- Tilted Elliptical Orbit Rings (5 orbits holding 9 projects cleanly) -->
-            <div class="galaxy_orbits" aria-hidden="true">
-                <div class="orbit_ring orbit_1"></div>
-                <div class="orbit_ring orbit_2"></div>
-                <div class="orbit_ring orbit_3"></div>
-                <div class="orbit_ring orbit_4"></div>
-                <div class="orbit_ring orbit_5"></div>
-            </div>
-
-            <!-- Central Glowing Hologram Core -->
-            <div class="galaxy_core" aria-hidden="true">
-                <div class="core_sphere">
-                    <span class="core_ring cr1"></span>
-                    <span class="core_ring cr2"></span>
-                    <span class="core_ring cr3"></span>
+            <div class="galaxy_scene_3d" id="galaxyScene3d">
+                <div class="galaxy_orbits" aria-hidden="true">
+                    <div class="orbit_ring orbit_1"></div>
+                    <div class="orbit_ring orbit_2"></div>
+                    <div class="orbit_ring orbit_3"></div>
+                    <div class="orbit_ring orbit_4"></div>
+                    <div class="orbit_ring orbit_5"></div>
+                    <span class="orbit_runner" data-orbit="0" data-angle="3.4"></span>
+                    <span class="orbit_runner" data-orbit="1" data-angle="0.5"></span>
+                    <span class="orbit_runner" data-orbit="2" data-angle="2.4"></span>
+                    <span class="orbit_runner" data-orbit="3" data-angle="4.1"></span>
+                    <span class="orbit_runner" data-orbit="4" data-angle="2.8"></span>
                 </div>
-                <span class="core_label">PROJECTS</span>
-            </div>
 
-            <!-- 9 Real-World Orbiting Project Planets -->
-            <div class="galaxy_planets">
+                <!-- Central Glowing Hologram Core -->
+                <div class="galaxy_core" aria-hidden="true">
+                    <span class="core_pulse_wave pw1"></span>
+                    <span class="core_pulse_wave pw2"></span>
+                    <div class="core_sphere">
+                        <span class="core_ring cr1"></span>
+                        <span class="core_ring cr2"></span>
+                        <span class="core_ring cr3"></span>
+                    </div>
+                    <span class="core_label">PROJECTS</span>
+                </div>
+
+                <!-- 9 Real-World Orbiting Project Planets -->
+                <div class="galaxy_planets">
                 <button type="button" class="planet_node" data-project="friday" data-orbit="0" data-angle="0.45">
                     <span class="planet_orb">
                         <i class="fa-solid fa-microphone-lines"></i>
@@ -680,44 +705,71 @@
                     </span>
                     <span class="planet_tag">Big Gym</span>
                 </button>
+                </div>
             </div>
+        </div>
+
+        <!-- Clean 1-tap project selector shown only on compact mobile screens (<= 640px) -->
+        <div class="galaxy_mobile_list" aria-label="Projects quick list">
+            <button type="button" class="galaxy_mobile_pill" data-project="friday"><i class="fa-solid fa-microphone-lines"></i> FRIDAY v2.9</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="habitizer"><i class="fa-solid fa-calendar-check"></i> Habitizer</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="documind"><i class="fa-solid fa-file-lines"></i> DocuMind AI v2</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="portfolio"><i class="fa-solid fa-globe"></i> Portfolio</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="materialsync"><i class="fa-solid fa-cubes"></i> MaterialSync AI</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="wondercast"><i class="fa-solid fa-mobile-screen-button"></i> WonderCast</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="noter"><i class="fa-solid fa-note-sticky"></i> Noter</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="researchpilot"><i class="fa-solid fa-compass"></i> ResearchPilot AI</button>
+            <button type="button" class="galaxy_mobile_pill" data-project="biggym"><i class="fa-solid fa-dumbbell"></i> Big Gym</button>
         </div>
     </section>
 
-    <!-- Modern Project Popup Modal -->
+    <!-- Modern Animated Project Showcase Modal -->
     <div class="project_modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
-        <div class="project_modal_card">
-            <button type="button" class="modal_close_btn" id="modalCloseBtn" aria-label="Close project popup">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="modal_gallery" id="modalGallery">
-                <div class="modal_cover_placeholder" id="modalCoverPlaceholder" aria-hidden="true">
-                    <div class="placeholder_glow"></div>
-                    <div class="placeholder_icon_wrap"><i id="modalPlaceholderIcon" class="fa-solid fa-code"></i></div>
-                    <span class="placeholder_title" id="modalPlaceholderTitle"></span>
-                    <span class="placeholder_sub">Cover photo coming soon</span>
+        <div class="project_modal_shell" id="projectModalShell">
+            <div class="project_modal_card" id="projectModalCard">
+                <div class="modal_cursor_glare" id="modalCursorGlare" aria-hidden="true"></div>
+                <button type="button" class="modal_close_btn" id="modalCloseBtn" aria-label="Close project popup">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="modal_gallery" id="modalGallery">
+                    <span class="modal_index_badge" id="modalIndexBadge">01 / 09</span>
+                    <div class="modal_cover_placeholder" id="modalCoverPlaceholder" aria-hidden="true">
+                        <div class="placeholder_glow"></div>
+                        <div class="placeholder_icon_wrap"><i id="modalPlaceholderIcon" class="fa-solid fa-code"></i></div>
+                        <span class="placeholder_title" id="modalPlaceholderTitle"></span>
+                        <span class="placeholder_sub">Cover photo coming soon</span>
+                    </div>
+                    <img id="modalMainImg" src="" alt="Project preview">
+                    <div class="modal_cover_scrim" aria-hidden="true"></div>
+                    <button type="button" class="modal_nav modal_prev" id="modalPrevBtn" aria-label="Previous screenshot">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button type="button" class="modal_nav modal_next" id="modalNextBtn" aria-label="Next screenshot">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    <div class="modal_dots" id="modalDots"></div>
                 </div>
-                <img id="modalMainImg" src="" alt="Project preview">
-                <button type="button" class="modal_nav modal_prev" id="modalPrevBtn" aria-label="Previous screenshot">
-                    <i class="fa-solid fa-chevron-left"></i>
-                </button>
-                <button type="button" class="modal_nav modal_next" id="modalNextBtn" aria-label="Next screenshot">
-                    <i class="fa-solid fa-chevron-right"></i>
-                </button>
-                <div class="modal_dots" id="modalDots"></div>
-            </div>
-            <div class="modal_body">
-                <span class="modal_category" id="modalProjectCategory"></span>
-                <h2 id="modalProjectTitle"></h2>
-                <p id="modalProjectDesc"></p>
-                <div class="modal_tech_chips" id="modalTechChips"></div>
-                <div class="modal_actions">
-                    <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_live_btn">
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
-                    </a>
-                    <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_github_btn">
-                        <i class="fa-brands fa-github"></i> View on GitHub
-                    </a>
+                <div class="modal_body">
+                    <span class="modal_category modal_anim" id="modalProjectCategory"></span>
+                    <h2 id="modalProjectTitle" class="modal_anim"></h2>
+                    <p id="modalProjectDesc" class="modal_anim"></p>
+                    <div class="modal_tech_chips modal_anim" id="modalTechChips"></div>
+                    <div class="modal_actions modal_anim">
+                        <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_live_btn">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                        </a>
+                        <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_github_btn">
+                            <i class="fa-brands fa-github"></i> View on GitHub
+                        </a>
+                    </div>
+                    <div class="modal_footer_nav">
+                        <button type="button" class="modal_switch_btn" id="modalPrevProjBtn">
+                            <i class="fa-solid fa-arrow-left"></i> Previous Project
+                        </button>
+                        <button type="button" class="modal_switch_btn" id="modalNextProjBtn">
+                            Next Project <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
