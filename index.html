@@ -27,69 +27,70 @@
         </nav>
         <i class='bx bx-menu' id="menu-icon"></i>
     </header>
-    <section class="home" id="home">
-        <div class="ai_circuit_wrap" data-circuit-id="home" aria-hidden="true"></div>
-        <div class="home-content">
-            <div class="info">
-                <div class="basicinfo">
-                    <h3>Hello, It's Me</h3>
-                    <h1>Siripurapu Vighna Chaitanya</h1>
-                    <h3>And I am a <span class="typing"><b>Full Stack Developer!</b></span></h3>
-                    <p>Final-year B.Tech CSE (AI &amp; ML) student and Full Stack Developer focused on building clean,
-                        responsive web applications using HTML, CSS, JavaScript, React.js, Python, FastAPI, and SQL
-                        databases. Passionate about scalable architecture, problem solving, and continuous learning.</p>
-                </div>
-                <div class="social_media">
-                    <a href="https://www.linkedin.com/in/vighna-chaitanya-siripurapu-64963a338/" target="_blank"
-                        aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-
-                    <a href="https://wa.me/91XXXXXXXXXX" target="_blank" aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-
-                    <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                    <a href="https://twitter.com/" target="_blank" aria-label="Twitter">
-                        <i class="fa-brands fa-x-twitter"></i>
-                    </a>
-
-                    <a href="https://github.com/Siripurapu-VighnaChaitanya" target="_blank" aria-label="GitHub">
-                        <i class="fa-brands fa-github"></i>
-                    </a>
-                </div>
-
-                <div class="hero_cta_row">
-                    <a href="#about" class="btn">More About Me</a>
-                    <a href="assets/Siripurapu_Vighna_Chaitanya_Resume.pdf" download="Siripurapu_Vighna_Chaitanya_Resume.pdf" class="btn resume_btn">
-                        <i class="fa-solid fa-download"></i> Download Resume
-                    </a>
+    <section class="home hero_scroll_track" id="home">
+        <div class="hero_sticky_viewport">
+            <div class="studio_stage_bg" aria-hidden="true"></div>
+            <div class="studio_figure_stage">
+                <div class="studio_figure_inner">
+                    <canvas id="heroWalkCanvas" class="studio_hero_canvas" width="720" height="1280" aria-label="Siripurapu Vighna Chaitanya interactive full-body suit showcase"></canvas>
                 </div>
             </div>
-            <div class="profile">
-                <div class="orbital_profile_frame">
-                    <div class="orbital_backdrop_blur" aria-hidden="true"></div>
-                    <div class="orbital_dashed_ring" aria-hidden="true">
-                        <span class="orbit_dot od1"></span>
-                        <span class="orbit_dot od2"></span>
-                        <span class="orbit_dot od3"></span>
-                        <span class="orbit_dot od4"></span>
+            <div class="hero_bottom_vignette" aria-hidden="true"></div>
+
+            <div class="home-content hero_overlay_layer">
+                <div class="info hero_beat hero_beat_one">
+                    <div class="basicinfo">
+                        <h3>Hello, It's Me</h3>
+                        <h1>Siripurapu Vighna Chaitanya</h1>
+                        <h3>And I am a <span class="typing"><b>Full Stack Developer!</b></span></h3>
+                        <p>Final-year B.Tech CSE (AI &amp; ML) student and Full Stack Developer focused on building clean,
+                            responsive web applications using HTML, CSS, JavaScript, React.js, Python, FastAPI, and SQL
+                            databases. Passionate about scalable architecture, problem solving, and continuous learning.</p>
                     </div>
-                    <div class="orbital_circle_border">
-                        <img src="Images/self_photo.png" alt="Siripurapu Chaitanya">
+                    <div class="social_media">
+                        <a href="https://www.linkedin.com/in/vighna-chaitanya-siripurapu-64963a338/" target="_blank"
+                            aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://wa.me/91XXXXXXXXXX" target="_blank" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/" target="_blank" aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://twitter.com/" target="_blank" aria-label="Twitter">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+
+                        <a href="https://github.com/Siripurapu-VighnaChaitanya" target="_blank" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+
+                    <div class="hero_cta_row">
+                        <a href="#about" class="btn">More About Me</a>
+                        <a href="assets/Siripurapu_Vighna_Chaitanya_Resume.pdf" download="Siripurapu_Vighna_Chaitanya_Resume.pdf" class="btn resume_btn">
+                            <i class="fa-solid fa-download"></i> Download Resume
+                        </a>
                     </div>
                 </div>
             </div>
+
+            <button type="button" class="hero_scroll_cue" aria-label="Scroll down to animate walking reveal">
+                <span class="cue_line"></span>
+                <span>Scroll to explore</span>
+                <i class="fa-solid fa-arrow-down-long"></i>
+            </button>
         </div>
     </section>
     <section class="about" id="about">
         <h1>About <span>Me</span></h1>
         <div class="about_me">
             <div class="profile">
-                <div class="orbital_profile_frame">
+                <div class="orbital_profile_frame orbital_profile_frame--fullbody">
                     <div class="orbital_backdrop_blur" aria-hidden="true"></div>
                     <div class="orbital_dashed_ring" aria-hidden="true">
                         <span class="orbit_dot od1"></span>
@@ -100,7 +101,7 @@
                     <div class="orbital_ellipse_glow" aria-hidden="true"></div>
                     <div class="orbital_ellipse_ring" aria-hidden="true"></div>
                     <div class="orbital_circle_border">
-                        <img src="Images/self_photo.png" alt="Siripurapu Chaitanya">
+                        <img src="Images/hero_suit_portrait.jpg" alt="Siripurapu Vighna Chaitanya full-body portrait in tailored suit">
                     </div>
                 </div>
             </div>
@@ -533,14 +534,14 @@
             <div class="prof_skills">
                 <h2 class="prof_heading">Professional <span>Skills</span></h2>
                 <div class="sub_prof">
-                    <div class="prof_card" data-percent="60">
+                    <div class="prof_card" data-percent="70">
                         <div class="orbital_ring">
                             <svg class="ring_svg" viewBox="0 0 140 140">
                                 <circle class="ring_orbit" cx="70" cy="70" r="64"></circle>
                                 <circle class="ring_track" cx="70" cy="70" r="52"></circle>
-                                <circle class="ring_progress" cx="70" cy="70" r="52" style="--per: 60;"></circle>
+                                <circle class="ring_progress" cx="70" cy="70" r="52" style="--per: 70;"></circle>
                             </svg>
-                            <span class="ring_value" data-target="60">0%</span>
+                            <span class="ring_value" data-target="70">0%</span>
                         </div>
                         <h3 class="prof_skill_name">Communication</h3>
                         <p class="prof_skill_note">Clear documentation &amp; team sync</p>
@@ -596,14 +597,13 @@
             <div class="galaxy_starfield" aria-hidden="true"></div>
             <div class="galaxy_shooting_star" aria-hidden="true"></div>
 
-            <!-- Tilted Elliptical Orbit Rings -->
+            <!-- Tilted Elliptical Orbit Rings (5 orbits holding 9 projects cleanly) -->
             <div class="galaxy_orbits" aria-hidden="true">
                 <div class="orbit_ring orbit_1"></div>
                 <div class="orbit_ring orbit_2"></div>
                 <div class="orbit_ring orbit_3"></div>
                 <div class="orbit_ring orbit_4"></div>
                 <div class="orbit_ring orbit_5"></div>
-                <div class="orbit_ring orbit_6"></div>
             </div>
 
             <!-- Central Glowing Hologram Core -->
@@ -616,60 +616,87 @@
                 <span class="core_label">PROJECTS</span>
             </div>
 
-            <!-- 6 Orbiting Project Planets -->
+            <!-- 9 Real-World Orbiting Project Planets -->
             <div class="galaxy_planets">
-                <button type="button" class="planet_node" data-project="bank" data-orbit="0" data-angle="0.3">
+                <button type="button" class="planet_node" data-project="friday" data-orbit="0" data-angle="0.45">
                     <span class="planet_orb">
-                        <i class="fa-solid fa-building-columns"></i>
+                        <i class="fa-solid fa-microphone-lines"></i>
                     </span>
-                    <span class="planet_tag">Bank CLI</span>
+                    <span class="planet_tag">FRIDAY v2.9</span>
                 </button>
 
-                <button type="button" class="planet_node" data-project="blog" data-orbit="1" data-angle="1.45">
+                <button type="button" class="planet_node" data-project="habitizer" data-orbit="1" data-angle="1.95">
                     <span class="planet_orb planet_ringed">
-                        <i class="fa-solid fa-blog"></i>
+                        <i class="fa-solid fa-calendar-check"></i>
                     </span>
-                    <span class="planet_tag">FastAPI Blog</span>
+                    <span class="planet_tag">Habitizer</span>
                 </button>
 
-                <button type="button" class="planet_node" data-project="emotion" data-orbit="2" data-angle="2.65">
+                <button type="button" class="planet_node" data-project="documind" data-orbit="1" data-angle="5.1">
                     <span class="planet_orb">
-                        <i class="fa-solid fa-face-smile"></i>
+                        <i class="fa-solid fa-file-lines"></i>
                     </span>
-                    <span class="planet_tag">Emotion AI</span>
+                    <span class="planet_tag">DocuMind AI v2</span>
                 </button>
 
-                <button type="button" class="planet_node" data-project="portfolio" data-orbit="3" data-angle="3.8">
+                <button type="button" class="planet_node" data-project="portfolio" data-orbit="2" data-angle="0.85">
                     <span class="planet_orb">
                         <i class="fa-solid fa-globe"></i>
                     </span>
                     <span class="planet_tag">Portfolio</span>
                 </button>
 
-                <button type="button" class="planet_node" data-project="student" data-orbit="4" data-angle="4.9">
+                <button type="button" class="planet_node" data-project="materialsync" data-orbit="2" data-angle="3.95">
                     <span class="planet_orb planet_ringed">
-                        <i class="fa-solid fa-user-graduate"></i>
+                        <i class="fa-solid fa-cubes"></i>
                     </span>
-                    <span class="planet_tag">Student CLI</span>
+                    <span class="planet_tag">MaterialSync AI</span>
                 </button>
 
-                <button type="button" class="planet_node" data-project="navigator" data-orbit="5" data-angle="5.85">
+                <button type="button" class="planet_node" data-project="wondercast" data-orbit="3" data-angle="2.55">
                     <span class="planet_orb">
-                        <i class="fa-solid fa-robot"></i>
+                        <i class="fa-solid fa-mobile-screen-button"></i>
                     </span>
-                    <span class="planet_tag">Web Navigator</span>
+                    <span class="planet_tag">WonderCast</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="noter" data-orbit="3" data-angle="5.65">
+                    <span class="planet_orb">
+                        <i class="fa-solid fa-note-sticky"></i>
+                    </span>
+                    <span class="planet_tag">Noter</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="researchpilot" data-orbit="4" data-angle="1.25">
+                    <span class="planet_orb planet_ringed">
+                        <i class="fa-solid fa-compass"></i>
+                    </span>
+                    <span class="planet_tag">ResearchPilot AI</span>
+                </button>
+
+                <button type="button" class="planet_node" data-project="biggym" data-orbit="4" data-angle="4.35">
+                    <span class="planet_orb">
+                        <i class="fa-solid fa-dumbbell"></i>
+                    </span>
+                    <span class="planet_tag">Big Gym</span>
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Project Popup Modal -->
+    <!-- Modern Project Popup Modal -->
     <div class="project_modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalProjectTitle">
         <div class="project_modal_card">
             <button type="button" class="modal_close_btn" id="modalCloseBtn" aria-label="Close project popup">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <div class="modal_gallery">
+            <div class="modal_gallery" id="modalGallery">
+                <div class="modal_cover_placeholder" id="modalCoverPlaceholder" aria-hidden="true">
+                    <div class="placeholder_glow"></div>
+                    <div class="placeholder_icon_wrap"><i id="modalPlaceholderIcon" class="fa-solid fa-code"></i></div>
+                    <span class="placeholder_title" id="modalPlaceholderTitle"></span>
+                    <span class="placeholder_sub">Cover photo coming soon</span>
+                </div>
                 <img id="modalMainImg" src="" alt="Project preview">
                 <button type="button" class="modal_nav modal_prev" id="modalPrevBtn" aria-label="Previous screenshot">
                     <i class="fa-solid fa-chevron-left"></i>
@@ -680,10 +707,14 @@
                 <div class="modal_dots" id="modalDots"></div>
             </div>
             <div class="modal_body">
-                <span class="modal_stack" id="modalProjectStack"></span>
+                <span class="modal_category" id="modalProjectCategory"></span>
                 <h2 id="modalProjectTitle"></h2>
                 <p id="modalProjectDesc"></p>
+                <div class="modal_tech_chips" id="modalTechChips"></div>
                 <div class="modal_actions">
+                    <a id="modalLiveLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_live_btn">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                    </a>
                     <a id="modalGithubLink" href="#" target="_blank" rel="noopener noreferrer" class="btn modal_github_btn">
                         <i class="fa-brands fa-github"></i> View on GitHub
                     </a>
