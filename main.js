@@ -17,9 +17,9 @@ navLinks.forEach(link => {
 }
 );
 
-let skills_arr = ["Full Stack Developer!", "Python & FastAPI Developer!", "Frontend Developer!", "Software Developer!"]
+let skills_arr = ["an AI/ML & Software Engineer!", "an AI Automation Engineer!", "a GenAI & RAG Developer!", "a Python & FastAPI Developer!"]
 let typing = document.querySelector(".typing");
-let index = 0;
+let index = 1;
 setInterval(() => {
     typing.innerHTML = `<b>${skills_arr[index]}</b>`
     index = (index + 1) % skills_arr.length
@@ -420,7 +420,7 @@ function closePopup() {
             desc: 'A responsive personal developer portfolio showcasing technical skills, software projects, educational achievements, certifications and professional experience through interactive components, custom animations and a modern user interface.',
             tech: ['HTML5', 'CSS3', 'JavaScript', 'SVG', 'Responsive Web Design', 'Vercel'],
             github: 'https://github.com/Siripurapu-VighnaChaitanya/Chaitanya_Portfolio',
-            liveDemo: 'https://chaitanya-portfolio-edr0f6tof.vercel.app/',
+            liveDemo: 'https://chaitanya-portfolio-japan.vercel.app/',
             images: ['Images/coverphotos/Midnight developer portfolio showcase.png']
         },
         materialsync: {
@@ -431,7 +431,7 @@ function closePopup() {
             accent: '#fbbf24',
             glow: 'rgba(251, 191, 36, 0.3)',
             desc: 'An AI-powered industrial procurement platform that identifies duplicate material records, standardizes inconsistent product descriptions and classifies materials using UNSPSC standards. It combines machine learning, similarity matching and technical specification analysis to improve inventory management across public sector enterprises.',
-            tech: ['Python', 'FastAPI', 'React.js', 'TypeScript', 'Scikit-learn', 'Pandas', 'NumPy', 'SQLite', 'SQLAlchemy', 'TF-IDF', 'NLP', 'Vite'],
+            tech: ['Python', 'FastAPI', 'React.js', 'Scikit-learn', 'Pandas', 'NumPy', 'SQLite', 'SQLAlchemy', 'TF-IDF', 'NLP', 'Vite'],
             github: 'https://github.com/Siripurapu-VighnaChaitanya/MaterialSync',
             liveDemo: 'https://material-sync.vercel.app/',
             images: ['Images/coverphotos/AI Standardizes Parts Into One Digital Twin.png']
